@@ -1719,3 +1719,9 @@ body.splash-active {
     }
 
 }
+
+@media (min-width: 481px) {
+    .splash-screen {
+        display: none !important;
+    }
+    }
