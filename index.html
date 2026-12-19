@@ -17,7 +17,34 @@
 </head>
 
 <body>
+<!-- NURVEX SPLASH SCREEN -->
+<div id="splashScreen" class="splash-screen">
 
+    <div class="splash-content">
+
+        <div class="splash-logo">
+            <span class="splash-logo-letter">N</span>
+        </div>
+
+        <h1>NURVEX</h1>
+
+        <p>Nutrition Meets Availability</p>
+
+        <div class="splash-loader">
+            <span></span>
+        </div>
+
+        <div class="splash-loading-text">
+            Preparing your experience...
+        </div>
+
+    </div>
+
+    <div class="splash-footer">
+        POWERED BY ONLINEFLOWS
+    </div>
+
+</div>
 <header class="header">
     <div class="container nav-wrapper">
 
@@ -803,5 +830,38 @@
 
 <script src="app.js"></script>
 
+<!-- PARTNER SELECTION MODAL -->
+<div class="partner-modal" id="partnerModal" aria-hidden="true">
+
+    <div class="partner-modal-overlay" id="partnerModalOverlay"></div>
+
+    <div class="partner-modal-box" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle">
+
+        <button class="partner-modal-close" id="closePartnerModal" aria-label="Close">
+            &times;
+        </button>
+
+        <span class="eyebrow">NURVEX CUSTOMER SUPPORT</span>
+
+        <h2 id="partnerModalTitle">Choose a partner to contact</h2>
+
+        <p class="partner-modal-description">
+            Select the NURVEX partner you would like to speak with
+            about your request.
+        </p>
+
+        <div class="partner-selection-list" id="partnerSelectionList">
+            <!-- Partners are loaded from JavaScript -->
+        </div>
+
+        <div class="partner-modal-note">
+            Your order details will be included in the WhatsApp message.
+            Contacting a partner does not automatically confirm an order
+            or payment.
+        </div>
+
+    </div>
+
+</div>
 </body>
 </html>
