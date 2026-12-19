@@ -1,2759 +1,1808 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#123b2b">
-
+<meta name="description" content="NURVEX — Nutrition Meets Availability. Discover affordable food baskets, flexible budgets and convenient grocery shopping in Wukari, Nigeria.">
 <title>NURVEX | Nutrition Meets Availability</title>
-
-<meta name="description" content="NURVEX makes food shopping more accessible with affordable food baskets, custom budgets and convenient market purchases in Wukari.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
-/* =====================================
-   NURVEX DESIGN SYSTEM
-===================================== */
-
 :root {
-    --green: #123b2b;
-    --green-dark: #09291d;
-    --green-light: #e7f0e9;
-    --cream: #f8f7f1;
-    --white: #ffffff;
-    --orange: #e9a044;
-    --text: #1b2921;
-    --muted: #69756e;
-    --border: #e4e9e4;
-    --surface: #ffffff;
-    --background: #f8f7f1;
-    --shadow: 0 15px 45px rgba(12,44,29,.08);
-    --radius: 22px;
-    --transition: .3s ease;
+    --green:#123b2b;
+    --green-dark:#09291d;
+    --green-light:#e7f0e9;
+    --cream:#f8f7f1;
+    --white:#fff;
+    --orange:#e9a044;
+    --text:#1b2921;
+    --muted:#69756e;
+    --border:#e4e9e4;
+    --surface:#fff;
+    --surface2:#f0f3ed;
+    --shadow:0 15px 45px rgba(12,44,29,.08);
+    --radius:20px;
 }
 
-[data-theme="dark"] {
-    --background: #0b1511;
-    --surface: #14231b;
-    --text: #f1f5f1;
-    --muted: #a7b7aa;
-    --border: #263b2f;
-    --green-light: #1b3427;
-    --cream: #0b1511;
-    --white: #14231b;
-    --shadow: 0 15px 45px rgba(0,0,0,.25);
+html[data-theme="dark"] {
+    --green:#8ac7a3;
+    --green-dark:#d0f0dc;
+    --green-light:#1c382a;
+    --cream:#101a14;
+    --white:#17231b;
+    --orange:#f0b45e;
+    --text:#edf5ef;
+    --muted:#a9b8ad;
+    --border:#293a2e;
+    --surface:#17231b;
+    --surface2:#202e25;
+    --shadow:0 15px 45px rgba(0,0,0,.2);
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
-}
-
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
 body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--background);
-    color: var(--text);
-    overflow-x: hidden;
-    transition: background .3s, color .3s;
+    font-family:"DM Sans",sans-serif;
+    background:var(--cream);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+    transition:background .3s,color .3s;
 }
-
-button, input, textarea, select {
-    font: inherit;
+button,input,select,textarea {font:inherit}
+button,a {-webkit-tap-highlight-color:transparent}
+a {color:inherit;text-decoration:none}
+button {cursor:pointer}
+img {display:block;max-width:100%}
+.container {width:min(1180px,92%);margin:auto}
+.section {padding:85px 0}
+.section-heading {max-width:650px;margin:0 auto 42px;text-align:center}
+.eyebrow {
+    display:inline-block;
+    color:var(--green);
+    background:var(--green-light);
+    padding:7px 14px;
+    border-radius:50px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    margin-bottom:13px;
 }
-
-button {
-    cursor: pointer;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-img {
-    display: block;
-    max-width: 100%;
-}
-
-.container {
-    width: min(1160px, 92%);
-    margin: auto;
-}
-
-section {
-    padding: 90px 0;
-}
-
-.section-heading {
-    max-width: 650px;
-    margin-bottom: 38px;
-}
-
-.section-heading .eyebrow {
-    color: #c7832f;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 13px;
-}
-
 .section-heading h2 {
-    font-family: Manrope, sans-serif;
-    font-size: clamp(30px, 5vw, 48px);
-    line-height: 1.15;
-    letter-spacing: -1.8px;
-    margin-bottom: 15px;
+    font-family:Manrope,sans-serif;
+    font-size:clamp(28px,4vw,42px);
+    line-height:1.2;
+    margin-bottom:13px;
 }
-
-.section-heading p {
-    color: var(--muted);
-    line-height: 1.8;
-}
-
+.section-heading p {color:var(--muted)}
 .btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    padding: 15px 23px;
-    border-radius: 50px;
-    border: none;
-    font-weight: 800;
-    transition: transform .25s, box-shadow .25s, background .25s;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    border:0;
+    border-radius:12px;
+    padding:13px 19px;
+    font-weight:800;
+    transition:.25s;
 }
+.btn:hover {transform:translateY(-3px)}
+.btn-primary {background:var(--green);color:#fff}
+.btn-primary:hover {background:var(--green-dark)}
+.btn-outline {background:transparent;color:var(--green);border:1px solid var(--green)}
+.btn-light {background:#fff;color:#123b2b}
+.btn-gold {background:var(--orange);color:#18251c}
+.btn-small {padding:9px 13px;font-size:13px}
+.full-width {width:100%}
 
-.btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(0,0,0,.13);
+/* HEADER */
+.header {
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 4px 20px rgba(0,0,0,.025);
 }
-
-.btn-primary {
-    background: var(--green);
-    color: white;
+.header-inner {
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
 }
-
-.btn-gold {
-    background: var(--orange);
-    color: #19251c;
-}
-
-.btn-outline {
-    border: 1px solid var(--border);
-    color: var(--text);
-    background: transparent;
-}
-
-.full-width {
-    width: 100%;
-}
-
-/* =====================================
-   ANIMATIONS
-===================================== */
-
-@keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-}
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(35px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes pulse {
-    0%,100% { box-shadow: 0 0 0 0 rgba(233,160,68,.3); }
-    50% { box-shadow: 0 0 0 13px rgba(233,160,68,0); }
-}
-
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: opacity .75s ease, transform .75s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-/* =====================================
-   TOP NAVIGATION
-===================================== */
-
-.topbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(18px);
-}
-
-.nav-inner {
-    height: 78px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-}
-
+.brand {display:flex;align-items:center;gap:10px;flex-shrink:0}
 .brand-mark {
-    width: 43px;
-    height: 43px;
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    background: var(--green);
-    color: white;
-    font-family: Manrope, sans-serif;
-    font-size: 20px;
-    font-weight: 900;
+    width:43px;height:43px;
+    display:grid;place-items:center;
+    border-radius:13px;
+    background:var(--green);
+    color:white;
+    font-family:Manrope,sans-serif;
+    font-weight:900;
+    font-size:23px;
+    box-shadow:0 7px 18px rgba(18,59,43,.2);
 }
-
-.brand-name {
-    font-family: Manrope, sans-serif;
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    color: var(--text);
+.brand-name {font-family:Manrope,sans-serif;font-weight:900;font-size:21px;letter-spacing:1px}
+.brand-tag {display:block;font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:-3px}
+.desktop-nav {display:flex;align-items:center;gap:24px}
+.desktop-nav a {font-size:13px;font-weight:700;color:var(--muted);transition:.2s}
+.desktop-nav a:hover,.desktop-nav a.active {color:var(--green)}
+.header-actions {display:flex;align-items:center;gap:10px}
+.icon-btn {
+    width:42px;height:42px;border-radius:12px;
+    display:grid;place-items:center;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text);
+    font-size:18px;
 }
-
-.brand-tagline {
-    display: block;
-    font-size: 9px;
-    letter-spacing: 1px;
-    color: var(--muted);
+.menu-btn {display:none}
+.mobile-drawer {
+    display:none;
+    position:fixed;
+    z-index:1100;
+    inset:0;
+    background:rgba(0,0,0,.48);
 }
-
-.desktop-links {
-    display: flex;
-    gap: 27px;
-    align-items: center;
+.mobile-drawer.open {display:block}
+.drawer-panel {
+    position:absolute;
+    top:0;right:0;
+    width:min(330px,85%);
+    height:100%;
+    background:var(--surface);
+    padding:25px;
+    animation:slideIn .25s ease;
 }
-
-.desktop-links a {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-    transition: color .2s;
+@keyframes slideIn {from{transform:translateX(100%)}to{transform:translateX(0)}}
+.drawer-top {display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.drawer-links {display:grid;gap:7px}
+.drawer-links a {
+    padding:13px 14px;
+    border-radius:10px;
+    font-weight:700;
+    color:var(--text);
 }
+.drawer-links a:hover {background:var(--green-light);color:var(--green)}
+.drawer-note {margin-top:30px;color:var(--muted);font-size:12px}
 
-.desktop-links a:hover,
-.desktop-links a.active {
-    color: var(--green);
-}
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.theme-toggle {
-    border: 1px solid var(--border);
-    background: var(--background);
-    color: var(--text);
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 18px;
-}
-
-/* Hamburger */
-
-.menu-toggle {
-    display: none;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    background: var(--background);
-    position: relative;
-    z-index: 1102;
-    padding: 10px;
-}
-
-.menu-toggle span {
-    display: block;
-    height: 2px;
-    width: 100%;
-    background: var(--text);
-    margin: 5px 0;
-    border-radius: 5px;
-    transition: .3s;
-}
-
-.menu-toggle.active span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-}
-
-.menu-toggle.active span:nth-child(2) {
-    opacity: 0;
-}
-
-.menu-toggle.active span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-}
-
-/* Mobile menu overlay */
-
-.mobile-menu {
-    position: fixed;
-    top: 78px;
-    right: 0;
-    width: min(350px, 88%);
-    height: calc(100vh - 78px);
-    background: var(--surface);
-    z-index: 1100;
-    padding: 35px 25px;
-    box-shadow: -15px 20px 40px rgba(0,0,0,.15);
-    transform: translateX(110%);
-    visibility: hidden;
-    transition: transform .35s ease, visibility .35s;
-    overflow-y: auto;
-}
-
-.mobile-menu.open {
-    transform: translateX(0);
-    visibility: visible;
-}
-
-.mobile-menu a {
-    display: block;
-    padding: 18px 15px;
-    border-bottom: 1px solid var(--border);
-    font-weight: 700;
-    border-radius: 10px;
-}
-
-.mobile-menu a:hover {
-    background: var(--green-light);
-    color: var(--green);
-}
-
-.menu-overlay {
-    position: fixed;
-    inset: 78px 0 0;
-    background: rgba(0,0,0,.45);
-    z-index: 1090;
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
-}
-
-.menu-overlay.show {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* =====================================
-   HERO
-===================================== */
-
+/* HERO */
 .hero {
-    padding: 65px 0 75px;
-    overflow: hidden;
+    position:relative;
+    min-height:610px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    background:var(--green-dark);
+    color:white;
 }
-
-.hero-layout {
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    align-items: center;
-    gap: 45px;
+.hero::before {
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(5,31,20,.94),rgba(5,31,20,.73) 48%,rgba(5,31,20,.2));
+    z-index:1;
 }
-
-.hero-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--green-light);
-    color: var(--green);
-    padding: 9px 15px;
-    border-radius: 50px;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    margin-bottom: 25px;
-}
-
-[data-theme="dark"] .hero-label {
-    color: #b7e4c6;
-}
-
-.hero h1 {
-    font-family: Manrope, sans-serif;
-    font-size: clamp(43px, 6vw, 73px);
-    line-height: 1.04;
-    letter-spacing: -3px;
-    margin-bottom: 23px;
-    animation: fadeUp .8s both;
-}
-
-.hero h1 span {
-    color: #c7832f;
-}
-
-.hero-description {
-    max-width: 520px;
-    color: var(--muted);
-    line-height: 1.9;
-    margin-bottom: 30px;
-    font-size: 15px;
-}
-
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.hero-image-wrap {
-    position: relative;
-    animation: slideIn .9s both;
-}
-
 .hero-image {
-    width: 100%;
-    height: 490px;
-    object-fit: cover;
-    border-radius: 35px;
-    box-shadow: var(--shadow);
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    object-position:center;
 }
-
-.hero-floating {
-    position: absolute;
-    left: -25px;
-    bottom: 35px;
-    padding: 18px 22px;
-    background: var(--surface);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-    animation: float 4s infinite ease-in-out;
+.hero-content {position:relative;z-index:2;padding:90px 0;max-width:690px}
+.hero-label {
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);
+    padding:8px 14px;border-radius:50px;
+    font-size:12px;font-weight:800;letter-spacing:1px;
 }
-
-.hero-floating strong {
-    display: block;
-    font-size: 20px;
-    color: #c7832f;
+.hero h1 {
+    font-family:Manrope,sans-serif;
+    font-size:clamp(40px,6vw,70px);
+    line-height:1.08;
+    margin:22px 0;
+    letter-spacing:-2px;
 }
+.hero h1 span {color:#f2b45f}
+.hero-content>p {font-size:17px;color:rgba(255,255,255,.82);max-width:560px}
+.hero-buttons {display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-trust {display:flex;gap:23px;flex-wrap:wrap;margin-top:35px;color:rgba(255,255,255,.8);font-size:12px}
+.hero-trust span {display:flex;align-items:center;gap:7px}
 
-.hero-floating small {
-    color: var(--muted);
+/* STATS */
+.stats {background:var(--surface);border-bottom:1px solid var(--border)}
+.stats-grid {display:grid;grid-template-columns:repeat(4,1fr)}
+.stat {padding:25px 12px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child {border:0}
+.stat strong {display:block;font:800 25px Manrope;color:var(--green)}
+.stat span {font-size:12px;color:var(--muted)}
+
+/* INTRO */
+.intro-grid {display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.intro-image-wrap {position:relative}
+.intro-image {
+    width:100%;height:420px;object-fit:cover;border-radius:25px;
+    box-shadow:var(--shadow);
 }
-
-/* =====================================
-   TRUST STRIP
-===================================== */
-
-.trust-strip {
-    padding: 25px 0;
-    background: var(--green);
-    color: white;
+.image-badge {
+    position:absolute;bottom:20px;left:-15px;
+    padding:17px 20px;background:var(--surface);
+    border-radius:15px;box-shadow:var(--shadow);
+    font-weight:800;color:var(--green);
 }
-
-.trust-inner {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 20px;
-    text-align: center;
-}
-
-.trust-item strong {
-    display: block;
-    font-size: 16px;
-    margin-bottom: 5px;
-}
-
-.trust-item span {
-    font-size: 11px;
-    opacity: .75;
-}
-
-/* =====================================
-   FEATURES
-===================================== */
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-}
-
-.feature-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px;
-    transition: transform .3s, box-shadow .3s;
-}
-
-.feature-card:hover {
-    transform: translateY(-9px);
-    box-shadow: var(--shadow);
-}
-
+.intro-copy h2 {font:800 clamp(29px,4vw,43px)/1.2 Manrope;margin:13px 0 17px}
+.intro-copy p {color:var(--muted);margin-bottom:14px}
+.feature-list {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.feature-item {display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px}
 .feature-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 16px;
-    background: var(--green-light);
-    display: grid;
-    place-items: center;
-    color: var(--green);
-    margin-bottom: 22px;
+    width:34px;height:34px;display:grid;place-items:center;
+    background:var(--green-light);color:var(--green);border-radius:10px;
 }
 
-.feature-icon svg {
-    width: 25px;
-    height: 25px;
+/* CARDS */
+.card-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.info-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:25px;
+    border-radius:var(--radius);
+    transition:.25s;
 }
+.info-card:hover {transform:translateY(-5px);box-shadow:var(--shadow)}
+.info-card .feature-icon {width:48px;height:48px;font-size:21px;margin-bottom:17px}
+.info-card h3 {font:800 18px Manrope;margin-bottom:8px}
+.info-card p {font-size:13px;color:var(--muted)}
 
-.feature-card h3 {
-    font-family: Manrope, sans-serif;
-    font-size: 19px;
-    margin-bottom: 10px;
+/* PACKAGES */
+.packages-section {background:var(--surface2)}
+.package-tools {
+    display:flex;justify-content:space-between;align-items:center;
+    gap:15px;flex-wrap:wrap;margin-bottom:25px;
 }
-
-.feature-card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
+.search-box {position:relative;flex:1;min-width:220px;max-width:420px}
+.search-box input {
+    width:100%;padding:13px 15px 13px 42px;
+    border:1px solid var(--border);border-radius:12px;
+    background:var(--surface);color:var(--text);outline:none;
 }
-
-/* =====================================
-   PACKAGES
-===================================== */
-
-.packages-section {
-    background: var(--green-light);
-}
-
-[data-theme="dark"] .packages-section {
-    background: #101d16;
-}
-
-.package-controls {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-}
-
-.package-controls input,
-.package-controls select {
-    padding: 14px 17px;
-    border-radius: 13px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    min-width: 200px;
-    outline: none;
-}
-
-.package-grid {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 20px;
-}
-
+.search-box span {position:absolute;left:14px;top:10px;color:var(--muted)}
+.package-count {font-size:12px;color:var(--muted);font-weight:700}
+.package-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .package-card {
-    background: var(--surface);
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    transition: transform .3s, box-shadow .3s;
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:17px;overflow:hidden;transition:.25s;
 }
-
-.package-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow);
-}
-
-.package-card img {
-    width: 100%;
-    height: 175px;
-    object-fit: cover;
-    transition: transform .5s;
-}
-
-.package-card:hover img {
-    transform: scale(1.07);
-}
-
-.package-image {
-    overflow: hidden;
-    position: relative;
-}
-
+.package-card:hover {transform:translateY(-5px);box-shadow:var(--shadow)}
+.package-image {height:155px;position:relative;overflow:hidden}
+.package-image img {width:100%;height:100%;object-fit:cover;transition:.5s}
+.package-card:hover .package-image img {transform:scale(1.06)}
 .package-number {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: var(--green);
-    color: white;
-    padding: 7px 10px;
-    border-radius: 50px;
-    font-size: 10px;
-    font-weight: 800;
+    position:absolute;top:12px;left:12px;
+    background:var(--surface);color:var(--green);
+    border-radius:30px;padding:5px 10px;font-size:10px;font-weight:900;
 }
+.package-body {padding:17px}
+.package-body h3 {font:800 15px Manrope;margin-bottom:5px}
+.package-body p {font-size:11px;color:var(--muted);min-height:38px}
+.package-price {font:900 21px Manrope;color:var(--green);margin:12px 0}
+.package-body .btn {width:100%;font-size:12px}
 
-.package-content {
-    padding: 19px;
+/* CUSTOM BUDGET */
+.custom-section {
+    background:linear-gradient(135deg,#0b2d20,#174c35);
+    color:white;position:relative;overflow:hidden;
 }
-
-.package-content h3 {
-    font-family: Manrope, sans-serif;
-    font-size: 16px;
-    margin-bottom: 8px;
+.custom-section::after {
+    content:"";position:absolute;width:350px;height:350px;
+    border:1px solid rgba(255,255,255,.12);border-radius:50%;
+    right:-100px;top:-100px;
 }
-
-.package-content p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-    min-height: 42px;
+.custom-grid {display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;position:relative;z-index:1}
+.custom-copy h2 {font:800 clamp(30px,4vw,46px)/1.2 Manrope;margin:15px 0}
+.custom-copy p {color:rgba(255,255,255,.75)}
+.custom-points {display:grid;gap:13px;margin-top:25px;font-size:13px}
+.custom-points span {display:flex;align-items:center;gap:10px}
+.custom-form {
+    background:#fff;color:#1b2921;padding:28px;border-radius:22px;
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
 }
-
-.package-price {
-    font-size: 23px;
-    font-weight: 900;
-    color: #c7832f;
-    margin: 17px 0;
+.custom-form h3 {font:800 21px Manrope;margin-bottom:5px}
+.custom-form>p {font-size:12px;color:#69756e;margin-bottom:20px}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field {margin-bottom:13px}
+.field label {display:block;font-size:11px;font-weight:800;margin-bottom:6px;color:#334238}
+.field input,.field select,.field textarea {
+    width:100%;padding:12px;border:1px solid #dce4dc;
+    border-radius:10px;background:#fafcf9;color:#1b2921;outline:none;
 }
+.field input:focus,.field textarea:focus,.field select:focus {border-color:#397c56}
+.field textarea {min-height:85px;resize:vertical}
+.form-disclaimer {font-size:10px;color:#69756e;margin-top:12px}
 
-.package-content button {
-    width: 100%;
-}
-
-/* =====================================
-   CUSTOM BUDGET
-===================================== */
-
-.custom-layout {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    gap: 50px;
-    align-items: center;
-}
-
-.custom-image {
-    height: 500px;
-    width: 100%;
-    object-fit: cover;
-    border-radius: 30px;
-}
-
-.form-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 25px;
-    padding: 30px;
-    box-shadow: var(--shadow);
-}
-
-.form-group {
-    margin-bottom: 17px;
-}
-
-.form-group label {
-    display: block;
-    font-weight: 700;
-    font-size: 12px;
-    margin-bottom: 8px;
-}
-
-.form-group input,
-.form-group textarea,
-.form-group select {
-    width: 100%;
-    padding: 15px;
-    background: var(--background);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    color: var(--text);
-    outline: none;
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
-    border-color: #c7832f;
-    box-shadow: 0 0 0 3px rgba(199,131,47,.12);
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 90px;
-}
-
-/* =====================================
-   MARKET
-===================================== */
-
-.market-section {
-    background: var(--surface);
-}
-
-.market-grid {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 18px;
-}
-
+/* MARKET */
+.market-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .market-card {
-    position: relative;
-    height: 220px;
-    overflow: hidden;
-    border-radius: 20px;
-    background: var(--green);
-    color: white;
-    transition: transform .3s;
+    height:230px;position:relative;border-radius:17px;overflow:hidden;
+    color:#fff;display:flex;align-items:flex-end;
 }
-
-.market-card:hover {
-    transform: translateY(-7px);
-}
-
-.market-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: .75;
-    transition: transform .5s;
-}
-
-.market-card:hover img {
-    transform: scale(1.1);
-}
-
-.market-card h3 {
-    position: absolute;
-    left: 17px;
-    bottom: 18px;
-    z-index: 2;
-    font-family: Manrope, sans-serif;
-    font-size: 18px;
-}
-
+.market-card img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}
+.market-card:hover img {transform:scale(1.08)}
 .market-card::after {
-    content: "";
-    position: absolute;
-    inset: 35% 0 0;
-    background: linear-gradient(transparent,rgba(0,0,0,.8));
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(transparent,rgba(0,0,0,.82));
 }
+.market-card div {position:relative;z-index:1;padding:18px}
+.market-card h3 {font:800 17px Manrope}
+.market-card p {font-size:11px;color:rgba(255,255,255,.8)}
 
-/* =====================================
-   HOW IT WORKS
-===================================== */
-
-.steps-grid {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 20px;
-}
-
-.step-card {
-    border-top: 3px solid var(--orange);
-    padding: 25px 20px;
-    background: var(--surface);
-    border-radius: 0 0 18px 18px;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    border-left: 1px solid var(--border);
-}
-
+/* HOW IT WORKS */
+.steps-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step-card {text-align:center;padding:20px}
 .step-number {
-    font-family: Manrope, sans-serif;
-    font-size: 35px;
-    color: #c7832f;
-    font-weight: 900;
-    margin-bottom: 15px;
+    width:55px;height:55px;display:grid;place-items:center;
+    border-radius:17px;background:var(--green);color:#fff;
+    font:900 20px Manrope;margin:0 auto 17px;
+}
+.step-card h3 {font:800 16px Manrope;margin-bottom:7px}
+.step-card p {font-size:12px;color:var(--muted)}
+
+/* PAYMENT */
+.payment-section {background:var(--surface2)}
+.payment-grid {display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.payment-card {
+    background:var(--surface);border:1px solid var(--border);
+    padding:27px;border-radius:20px;
+}
+.payment-card h3 {font:800 19px Manrope;margin-bottom:8px}
+.payment-card p {font-size:13px;color:var(--muted);margin-bottom:15px}
+.account-box {
+    padding:18px;background:var(--green-light);border-radius:13px;
+    margin:16px 0;
+}
+.account-box small {display:block;color:var(--muted);font-size:11px}
+.account-box strong {display:block;font:900 25px Manrope;color:var(--green);letter-spacing:1px}
+.account-box b {font-size:13px;color:var(--text)}
+.warning {
+    background:rgba(233,160,68,.13);
+    border-left:3px solid var(--orange);
+    padding:13px;border-radius:8px;font-size:11px;color:var(--text);
 }
 
-.step-card h3 {
-    font-size: 16px;
-    margin-bottom: 10px;
+/* TEAM */
+.team-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.team-card {
+    text-align:center;background:var(--surface);
+    border:1px solid var(--border);border-radius:18px;padding:25px;
+}
+.team-avatar {
+    width:68px;height:68px;margin:0 auto 14px;
+    border-radius:50%;display:grid;place-items:center;
+    background:var(--green-light);color:var(--green);
+    font:900 22px Manrope;
+}
+.team-card h3 {font:800 16px Manrope}
+.team-card p {font-size:12px;color:var(--muted);margin:5px 0 15px}
+
+/* DELIVERY */
+.delivery-banner {
+    display:grid;grid-template-columns:1.1fr .9fr;
+    border-radius:22px;overflow:hidden;background:var(--green-dark);color:white;
+}
+.delivery-copy {padding:40px}
+.delivery-copy h2 {font:800 30px Manrope;margin:10px 0}
+.delivery-copy p {font-size:13px;color:rgba(255,255,255,.75)}
+.delivery-image {width:100%;height:100%;min-height:280px;object-fit:cover}
+
+/* FAQ */
+.faq-list {max-width:820px;margin:auto;display:grid;gap:10px}
+.faq-item {background:var(--surface);border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.faq-question {
+    width:100%;padding:17px 19px;border:0;background:transparent;
+    color:var(--text);display:flex;justify-content:space-between;
+    text-align:left;font-weight:800;gap:15px;
+}
+.faq-answer {display:none;padding:0 19px 17px;color:var(--muted);font-size:13px}
+.faq-item.open .faq-answer {display:block}
+.faq-item.open .faq-question span {transform:rotate(45deg)}
+.faq-question span {font-size:21px;transition:.2s}
+
+/* CONTACT / FOOTER */
+.contact-section {background:var(--green-dark);color:white}
+.contact-grid {display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.contact-grid h2 {font:800 38px Manrope;margin:10px 0}
+.contact-grid p {color:rgba(255,255,255,.72)}
+.contact-links {display:grid;gap:12px;margin-top:22px}
+.contact-links a {
+    display:flex;align-items:center;gap:12px;
+    padding:13px 15px;border:1px solid rgba(255,255,255,.15);
+    border-radius:12px;color:white;font-size:13px;
+}
+.contact-links a:hover {background:rgba(255,255,255,.08)}
+.contact-box {background:rgba(255,255,255,.08);padding:28px;border-radius:18px}
+.contact-box h3 {font:800 21px Manrope;margin-bottom:12px}
+.contact-box p {font-size:13px;margin-bottom:18px}
+.footer {background:#071d14;color:rgba(255,255,255,.7);padding:35px 0 90px}
+.footer-grid {display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}
+.footer .brand-name {color:white}
+.footer h4 {color:white;margin-bottom:12px}
+.footer-links {display:grid;gap:8px;font-size:12px}
+.footer-links a:hover {color:#f2b45f}
+.footer-bottom {
+    border-top:1px solid rgba(255,255,255,.12);
+    margin-top:28px;padding-top:20px;
+    display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;
 }
 
-.step-card p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-/* =====================================
-   PAYMENT
-===================================== */
-
-.payment-box {
-    background: var(--green);
-    color: white;
-    border-radius: 30px;
-    padding: 45px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-    align-items: center;
-}
-
-.payment-box h2 {
-    font-family: Manrope, sans-serif;
-    font-size: clamp(28px,4vw,40px);
-    margin-bottom: 15px;
-}
-
-.payment-box p {
-    opacity: .8;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-.account-card {
-    background: rgba(255,255,255,.1);
-    border: 1px solid rgba(255,255,255,.2);
-    padding: 25px;
-    border-radius: 20px;
-}
-
-.account-card span {
-    display: block;
-    font-size: 11px;
-    opacity: .7;
-    margin-bottom: 7px;
-}
-
-.account-card strong {
-    display: block;
-    font-size: 24px;
-    margin-bottom: 18px;
-}
-
-/* =====================================
-   FAQ
-===================================== */
-
-.faq-list {
-    max-width: 800px;
-}
-
-.faq-list details {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    margin-bottom: 12px;
-    padding: 20px;
-}
-
-.faq-list summary {
-    cursor: pointer;
-    font-weight: 800;
-    list-style: none;
-}
-
-.faq-list summary::after {
-    content: "+";
-    float: right;
-    color: #c7832f;
-    font-size: 22px;
-}
-
-.faq-list details[open] summary::after {
-    content: "−";
-}
-
-.faq-list details p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-    padding-top: 15px;
-}
-
-/* =====================================
-   CONTACT
-===================================== */
-
-.contact-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-}
-
-.contact-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 25px;
-}
-
-.contact-card h3 {
-    margin-bottom: 9px;
-}
-
-.contact-card p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.8;
-}
-
-/* =====================================
-   FOOTER
-===================================== */
-
-footer {
-    background: #09291d;
-    color: white;
-    padding: 60px 0 100px;
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 40px;
-}
-
-footer h3 {
-    margin-bottom: 17px;
-}
-
-footer p, footer a {
-    color: rgba(255,255,255,.7);
-    font-size: 13px;
-    line-height: 2;
-}
-
-.footer-links a {
-    display: block;
-}
-
-.footer-links a:hover {
-    color: var(--orange);
-}
-
-.copyright {
-    border-top: 1px solid rgba(255,255,255,.15);
-    padding-top: 22px;
-    margin-top: 40px;
-    text-align: center;
-    font-size: 11px;
-    color: rgba(255,255,255,.6);
-}
-
-/* =====================================
-   MOBILE BOTTOM NAV
-===================================== */
-
+/* MOBILE NAV */
 .bottom-nav {
-    display: none;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 1050;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    padding: 9px 8px calc(9px + env(safe-area-inset-bottom));
-    box-shadow: 0 -8px 25px rgba(0,0,0,.07);
+    display:none;
+    position:fixed;bottom:0;left:0;right:0;z-index:900;
+    background:var(--surface);border-top:1px solid var(--border);
+    padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+    grid-template-columns:repeat(5,1fr);
+    box-shadow:0 -5px 25px rgba(0,0,0,.07);
 }
-
-.bottom-nav-inner {
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
-}
-
 .bottom-nav a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    font-size: 9px;
-    color: var(--muted);
-    font-weight: 700;
+    display:grid;justify-items:center;gap:3px;
+    color:var(--muted);font-size:9px;font-weight:800;
 }
+.bottom-nav a span {font-size:19px;line-height:1.2}
+.bottom-nav a.active {color:var(--green)}
 
-.bottom-nav svg {
-    width: 21px;
-    height: 21px;
-}
-
-.bottom-nav a.active {
-    color: #c7832f;
-}
-
-/* =====================================
-   MODALS
-===================================== */
-
-.modal {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(0,0,0,.65);
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
-}
-
-.modal.show {
-    opacity: 1;
-    visibility: visible;
-}
-
-.modal-box {
-    width: min(500px,100%);
-    max-height: 85vh;
-    overflow-y: auto;
-    background: var(--surface);
-    color: var(--text);
-    border-radius: 25px;
-    padding: 30px;
-    transform: translateY(25px) scale(.97);
-    transition: .3s;
-}
-
-.modal.show .modal-box {
-    transform: translateY(0) scale(1);
-}
-
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.close-modal {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--background);
-    color: var(--text);
-}
-
-.partner-option {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 17px;
-    margin: 10px 0;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    background: var(--background);
-    color: var(--text);
-    transition: .2s;
-}
-
-.partner-option:hover {
-    border-color: var(--orange);
-    transform: translateX(4px);
-}
-
-.partner-option strong {
-    display: block;
-    margin-bottom: 5px;
-}
-
-.partner-option small {
-    color: var(--muted);
-}
-
-/* =====================================
-   TOAST
-===================================== */
-
-.toast {
-    position: fixed;
-    left: 50%;
-    bottom: 100px;
-    transform: translate(-50%,30px);
-    background: var(--green);
-    color: white;
-    padding: 14px 22px;
-    border-radius: 50px;
-    z-index: 3000;
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
-    box-shadow: var(--shadow);
-    font-size: 13px;
-    text-align: center;
-    max-width: 90%;
-}
-
-.toast.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%,0);
-}
-
-/* =====================================
-   SCROLL BUTTONS
-===================================== */
-
+/* UTILITIES */
 .scroll-controls {
-    position: fixed;
-    right: 17px;
-    bottom: 100px;
-    z-index: 900;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
+    position:fixed;right:16px;bottom:90px;z-index:800;
+    display:grid;gap:8px;
 }
-
 .scroll-controls button {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: none;
-    background: var(--green);
-    color: white;
-    font-size: 18px;
-    box-shadow: var(--shadow);
+    width:39px;height:39px;border:0;border-radius:12px;
+    background:var(--green);color:#fff;font-size:17px;
+    box-shadow:var(--shadow);
 }
+.toast {
+    position:fixed;left:50%;bottom:90px;z-index:3000;
+    transform:translate(-50%,20px);
+    background:#102b1e;color:#fff;padding:12px 18px;
+    border-radius:12px;font-size:12px;font-weight:700;
+    opacity:0;pointer-events:none;transition:.3s;
+    width:max-content;max-width:90%;
+}
+.toast.show {opacity:1;transform:translate(-50%,0)}
+.modal {
+    display:none;position:fixed;inset:0;z-index:2000;
+    background:rgba(0,0,0,.65);padding:20px;
+    align-items:center;justify-content:center;
+}
+.modal.show {display:flex}
+.modal-card {
+    background:var(--surface);color:var(--text);
+    width:min(470px,100%);max-height:90vh;overflow:auto;
+    border-radius:20px;padding:25px;position:relative;
+    animation:pop .2s ease;
+}
+@keyframes pop {from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-close {
+    position:absolute;right:15px;top:13px;
+    width:34px;height:34px;border:0;border-radius:10px;
+    background:var(--surface2);color:var(--text);font-size:20px;
+}
+.modal-card h3 {font:800 21px Manrope;margin:7px 35px 8px 0}
+.modal-card>p {font-size:12px;color:var(--muted);margin-bottom:17px}
+.partner-option {
+    width:100%;display:flex;justify-content:space-between;align-items:center;
+    gap:12px;padding:13px;margin-top:9px;
+    border:1px solid var(--border);border-radius:12px;
+    background:var(--surface);color:var(--text);text-align:left;
+}
+.partner-option:hover {border-color:var(--green);background:var(--green-light)}
+.partner-option strong {display:block;font-size:13px}
+.partner-option small {display:block;color:var(--muted);font-size:10px}
+.partner-option b {color:var(--green);font-size:11px}
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
+/* SPLASH - MOBILE ONLY */
+.splash {
+    display:none;
+    position:fixed;inset:0;z-index:5000;
+    background:#fff;color:#123b2b;
+    align-items:center;justify-content:center;
+    flex-direction:column;text-align:center;
+}
+.splash.active {display:flex}
+.splash-logo {
+    width:85px;height:85px;border-radius:25px;
+    background:#123b2b;color:#fff;
+    display:grid;place-items:center;
+    font:900 45px Manrope;
+    box-shadow:0 15px 40px rgba(18,59,43,.2);
+    animation:logoPulse 1.5s infinite alternate;
+}
+@keyframes logoPulse {to{transform:scale(1.07);box-shadow:0 18px 45px rgba(18,59,43,.3)}}
+.splash h2 {font:900 27px Manrope;letter-spacing:3px;margin-top:20px}
+.splash p {font-size:11px;letter-spacing:2px;color:#718177}
+.loading-track {width:180px;height:4px;background:#e6eee8;border-radius:10px;margin-top:28px;overflow:hidden}
+.loading-bar {height:100%;width:0;background:#123b2b;animation:loadProgress 10s linear forwards}
+@keyframes loadProgress {to{width:100%}}
+.loading-text {font-size:10px;color:#8b9a90;margin-top:10px}
+
+/* REVEAL */
+.reveal {opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}
+.reveal.visible {opacity:1;transform:translateY(0)}
 
 @media(max-width:1000px) {
-    .desktop-links {
-        display: none;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .package-grid {
-        grid-template-columns: repeat(3,1fr);
-    }
-
-    .market-grid {
-        grid-template-columns: repeat(3,1fr);
-    }
+    .desktop-nav {gap:13px}
+    .desktop-nav a {font-size:11px}
+    .package-grid {grid-template-columns:repeat(3,1fr)}
+    .market-grid {grid-template-columns:repeat(2,1fr)}
 }
-
 @media(max-width:760px) {
-    section {
-        padding: 65px 0;
-    }
-
-    .nav-inner {
-        height: 68px;
-    }
-
-    .mobile-menu {
-        top: 68px;
-        height: calc(100vh - 68px);
-    }
-
-    .menu-overlay {
-        inset: 68px 0 0;
-    }
-
-    .hero {
-        padding-top: 42px;
-    }
-
-    .hero-layout,
-    .custom-layout,
-    .payment-box {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h1 {
-        font-size: clamp(42px,12vw,62px);
-    }
-
-    .hero-image {
-        height: 340px;
-    }
-
-    .hero-floating {
-        left: 10px;
-        bottom: 15px;
-    }
-
-    .trust-inner {
-        grid-template-columns: repeat(2,1fr);
-        gap: 25px 10px;
-    }
-
-    .feature-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .package-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .market-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .steps-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .custom-image {
-        height: 300px;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .bottom-nav {
-        display: block;
-    }
-
-    .scroll-controls {
-        bottom: 100px;
-    }
-
-    body {
-        padding-bottom: 70px;
-    }
+    html {scroll-padding-top:65px}
+    .container {width:91%}
+    .section {padding:60px 0}
+    .header-inner {min-height:65px}
+    .desktop-nav {display:none}
+    .header-actions .header-cta {display:none}
+    .menu-btn {display:grid}
+    .hero {min-height:590px}
+    .hero-content {padding:75px 0 90px}
+    .hero h1 {font-size:45px;letter-spacing:-1.5px}
+    .hero-content>p {font-size:14px}
+    .hero-trust {gap:12px;font-size:10px}
+    .stats-grid {grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2) {border-right:0}
+    .stat:nth-child(-n+2) {border-bottom:1px solid var(--border)}
+    .intro-grid,.custom-grid,.contact-grid {grid-template-columns:1fr;gap:30px}
+    .intro-image {height:290px}
+    .image-badge {left:10px}
+    .card-grid {grid-template-columns:1fr}
+    .package-grid {grid-template-columns:repeat(2,1fr);gap:12px}
+    .package-image {height:120px}
+    .package-body {padding:12px}
+    .package-body h3 {font-size:13px}
+    .package-body p {font-size:10px;min-height:45px}
+    .package-price {font-size:17px}
+    .package-body .btn {padding:10px 6px;font-size:10px}
+    .steps-grid {grid-template-columns:repeat(2,1fr);gap:8px}
+    .step-card {padding:12px 5px}
+    .payment-grid {grid-template-columns:1fr}
+    .team-grid {grid-template-columns:1fr}
+    .delivery-banner {grid-template-columns:1fr}
+    .delivery-copy {padding:28px}
+    .delivery-image {min-height:210px;max-height:230px}
+    .footer-grid {grid-template-columns:1fr 1fr}
+    .footer-grid>div:first-child {grid-column:1/-1}
+    .bottom-nav {display:grid}
+    .scroll-controls {bottom:85px;right:10px}
+    .toast {bottom:85px}
+    .splash {display:flex}
+    .splash.hide {display:none}
 }
-
-@media(max-width:480px) {
-    .container {
-        width: 90%;
-    }
-
-    .brand-name {
-        font-size: 19px;
-    }
-
-    .hero-buttons .btn {
-        width: 100%;
-    }
-
-    .feature-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .package-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-    }
-
-    .package-card img {
-        height: 125px;
-    }
-
-    .package-content {
-        padding: 13px;
-    }
-
-    .package-content h3 {
-        font-size: 13px;
-    }
-
-    .package-content p {
-        font-size: 10px;
-    }
-
-    .package-price {
-        font-size: 18px;
-    }
-
-    .package-content .btn {
-        padding: 11px 8px;
-        font-size: 11px;
-    }
-
-    .market-card {
-        height: 160px;
-    }
-
-    .steps-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .payment-box {
-        padding: 27px;
-    }
-
-    .form-card {
-        padding: 20px;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr;
-    }
+@media(max-width:390px) {
+    .hero h1 {font-size:39px}
+    .package-grid {gap:9px}
+    .package-image {height:105px}
+    .package-body {padding:10px}
+    .form-grid {grid-template-columns:1fr}
+    .feature-list {grid-template-columns:1fr}
 }
-
+@media(min-width:761px) {
+    .splash {display:none!important}
+}
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 
 <body>
 
-<!-- SVG ICONS -->
-
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-
-<symbol id="icon-basket" viewBox="0 0 24 24">
-<path d="M3 9h18l-2 12H5L3 9Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
-<path d="m8 9 4-7 4 7M8 13v4m8-4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-</symbol>
-
-<symbol id="icon-home" viewBox="0 0 24 24">
-<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-</symbol>
-
-<symbol id="icon-store" viewBox="0 0 24 24">
-<path d="M3 10h18l-2-7H5l-2 7Zm1 0v11h16V10M9 21v-7h6v7" fill="none" stroke="currentColor" stroke-width="1.7"/>
-</symbol>
-
-<symbol id="icon-wallet" viewBox="0 0 24 24">
-<rect x="2" y="5" width="20" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
-<path d="M2 9h20m-6 5h2" stroke="currentColor" stroke-width="1.7"/>
-</symbol>
-
-<symbol id="icon-user" viewBox="0 0 24 24">
-<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
-<path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.7"/>
-</symbol>
-
-</svg>
-
-<!-- TOP NAVIGATION -->
-
-<header class="topbar">
-
-<div class="container nav-inner">
-
-<a href="#home" class="brand">
-<div class="brand-mark">N</div>
-<div>
-<div class="brand-name">NURVEX</div>
-<span class="brand-tagline">NUTRITION MEETS AVAILABILITY</span>
-</div>
-</a>
-
-<nav class="desktop-links">
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#packages">Food Baskets</a>
-<a href="#custom">Custom Budget</a>
-<a href="#market">Market</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<div class="nav-actions">
-
-<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
-
-<button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
-<span></span>
-<span></span>
-<span></span>
-</button>
-
+<!-- MOBILE SPLASH -->
+<div class="splash" id="splash">
+    <div class="splash-logo">N</div>
+    <h2>NURVEX</h2>
+    <p>NUTRITION MEETS AVAILABILITY</p>
+    <div class="loading-track"><div class="loading-bar"></div></div>
+    <div class="loading-text">Preparing your experience...</div>
 </div>
 
-</div>
+<!-- HEADER -->
+<header class="header">
+    <div class="container header-inner">
+        <a href="#home" class="brand" aria-label="NURVEX Home">
+            <div class="brand-mark">N</div>
+            <div>
+                <div class="brand-name">NURVEX</div>
+                <span class="brand-tag">NUTRITION MEETS AVAILABILITY</span>
+            </div>
+        </a>
 
+        <nav class="desktop-nav">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#packages">Food Baskets</a>
+            <a href="#custom">Custom Budget</a>
+            <a href="#market">Market</a>
+            <a href="#how">How It Works</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+            <a href="#packages" class="btn btn-primary btn-small header-cta">Explore Baskets</a>
+            <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+        </div>
+    </div>
 </header>
 
-<!-- MOBILE MENU -->
-
-<div class="menu-overlay" id="menuOverlay"></div>
-
-<nav class="mobile-menu" id="mobileMenu">
-
-<div style="margin-bottom:25px">
-<h2>Explore NURVEX</h2>
-<p style="color:var(--muted);font-size:12px;margin-top:7px">
-Your food accessibility partner.
-</p>
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-panel">
+        <div class="drawer-top">
+            <div class="brand">
+                <div class="brand-mark">N</div>
+                <div><div class="brand-name">NURVEX</div><span class="brand-tag">FOOD ACCESSIBILITY</span></div>
+            </div>
+            <button class="icon-btn" id="closeDrawer" aria-label="Close menu">×</button>
+        </div>
+        <nav class="drawer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About NURVEX</a>
+            <a href="#packages">Food Baskets</a>
+            <a href="#custom">Build Your Budget</a>
+            <a href="#market">NURVEX Market</a>
+            <a href="#how">How It Works</a>
+            <a href="#payment">Payment Information</a>
+            <a href="#team">Our Team</a>
+            <a href="#faq">FAQs</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+        <p class="drawer-note">Powered by Onlineflows. Nutrition Meets Availability.</p>
+    </div>
 </div>
-
-<a href="#home">Home</a>
-<a href="#about">About NURVEX</a>
-<a href="#packages">Food Baskets</a>
-<a href="#custom">Build My Budget</a>
-<a href="#market">NURVEX Market</a>
-<a href="#payment">Payment Information</a>
-<a href="#faq">Frequently Asked Questions</a>
-<a href="#contact">Contact & Support</a>
-
-<a href="https://wa.me/2347047271670?s=t"
-target="_blank"
-class="btn btn-primary full-width"
-style="margin-top:25px">
-Contact NURVEX
-</a>
-
-</nav>
-
-<!-- HERO -->
 
 <main>
 
+<!-- HERO -->
 <section class="hero" id="home">
-
-<div class="container hero-layout">
-
-<div>
-
-<div class="hero-label">
-● FOOD ACCESSIBILITY, REIMAGINED
-</div>
-
-<h1>
-Good food.<br>
-Better access.<br>
-<span>Smarter living.</span>
-</h1>
-
-<p class="hero-description">
-NURVEX makes everyday food shopping easier through thoughtfully organised food baskets, flexible budgeting and convenient market purchases.
-</p>
-
-<div class="hero-buttons">
-
-<a href="#packages" class="btn btn-primary">
-Explore Food Baskets →
-</a>
-
-<a href="#custom" class="btn btn-outline">
-Build My Budget
-</a>
-
-</div>
-
-</div>
-
-<div class="hero-image-wrap">
-
-<img
-class="hero-image"
-src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85"
-alt="Fresh groceries and vegetables"
->
-
-<div class="hero-floating">
-<strong>₦5,000 – ₦100,000</strong>
-<small>Food basket options</small>
-</div>
-
-</div>
-
-</div>
-
+    <img class="hero-image"
+         src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1900&q=85"
+         alt="Fresh groceries and food market"
+         onerror="this.style.display='none'">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-label">● A smarter way to access food</div>
+            <h1>Good Food.<br>Better Access.<br><span>Smarter Living.</span></h1>
+            <p>
+                Making everyday food shopping more accessible through organised food
+                baskets, flexible budgets and convenient grocery options.
+            </p>
+            <div class="hero-buttons">
+                <a href="#packages" class="btn btn-gold">Explore Food Baskets →</a>
+                <a href="#custom" class="btn btn-light">Build My Budget</a>
+            </div>
+            <div class="hero-trust">
+                <span>✓ Flexible options</span>
+                <span>✓ Convenient ordering</span>
+                <span>✓ Wukari launch area</span>
+            </div>
+        </div>
+    </div>
 </section>
 
-<!-- TRUST -->
-
-<div class="trust-strip">
-
-<div class="container trust-inner">
-
-<div class="trust-item">
-<strong>20 Basket Options</strong>
-<span>Multiple budget levels</span>
-</div>
-
-<div class="trust-item">
-<strong>Custom Budgets</strong>
-<span>Build around your needs</span>
-</div>
-
-<div class="trust-item">
-<strong>Convenient Orders</strong>
-<span>Simple ordering process</span>
-</div>
-
-<div class="trust-item">
-<strong>Wukari Launch</strong>
-<span>Starting locally</span>
-</div>
-
-</div>
-
-</div>
+<!-- STATS -->
+<section class="stats">
+    <div class="container stats-grid">
+        <div class="stat"><strong>20</strong><span>Food Basket Options</span></div>
+        <div class="stat"><strong>₦5K–₦100K</strong><span>Basket Price Range</span></div>
+        <div class="stat"><strong>₦5K</strong><span>Custom Budget Minimum</span></div>
+        <div class="stat"><strong>2027</strong><span>Planned Launch</span></div>
+    </div>
+</section>
 
 <!-- ABOUT -->
+<section class="section" id="about">
+    <div class="container intro-grid">
+        <div class="intro-image-wrap reveal">
+            <img class="intro-image"
+                 src="https://images.unsplash.com/photo-1543083477-4f785aeafaa9?auto=format&fit=crop&w=1000&q=85"
+                 alt="Organised groceries and food supplies">
+            <div class="image-badge">Nutrition Meets Availability.</div>
+        </div>
+        <div class="intro-copy reveal">
+            <span class="eyebrow">About NURVEX</span>
+            <h2>Making food access more organised and convenient.</h2>
+            <p>
+                NURVEX is a food accessibility initiative designed to make everyday
+                grocery shopping more manageable through organised food baskets,
+                custom-budget orders and individual market purchases.
+            </p>
+            <p>
+                Our approach is simple: give customers different ways to plan their
+                food purchases, understand their costs and choose an option that
+                works with their budget.
+            </p>
+            <div class="feature-list">
+                <div class="feature-item"><span class="feature-icon">✓</span>Organised food baskets</div>
+                <div class="feature-item"><span class="feature-icon">✓</span>Custom budget options</div>
+                <div class="feature-item"><span class="feature-icon">✓</span>Flexible payment discussions</div>
+                <div class="feature-item"><span class="feature-icon">✓</span>Convenient fulfilment</div>
+            </div>
+            <a href="#how" class="btn btn-primary">Discover How It Works →</a>
+        </div>
+    </div>
+</section>
 
-<section id="about">
-
-<div class="container">
-
-<div class="section-heading reveal">
-
-<div class="eyebrow">WHO WE ARE</div>
-
-<h2>Making food accessibility a better experience.</h2>
-
-<p>
-NURVEX is a food accessibility initiative designed to help individuals and households organise their food purchases around their budgets and everyday needs.
-</p>
-
-</div>
-
-<div class="feature-grid">
-
-<div class="feature-card reveal">
-
-<div class="feature-icon">
-<svg><use href="#icon-basket"/></svg>
-</div>
-
-<h3>Organised Food Baskets</h3>
-
-<p>
-Explore different basket budgets designed to make food shopping more straightforward.
-</p>
-
-</div>
-
-<div class="feature-card reveal">
-
-<div class="feature-icon">
-<svg><use href="#icon-wallet"/></svg>
-</div>
-
-<h3>Budget Flexibility</h3>
-
-<p>
-Choose an available basket or submit your own shopping requirements and budget.
-</p>
-
-</div>
-
-<div class="feature-card reveal">
-
-<div class="feature-icon">
-<svg><use href="#icon-store"/></svg>
-</div>
-
-<h3>Convenient Market</h3>
-
-<p>
-Explore individual market categories and enquire about the products you need.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
+<!-- WHY NURVEX -->
+<section class="section" style="background:var(--surface2)">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">The NURVEX Difference</span>
+            <h2>A more thoughtful way to shop for food.</h2>
+            <p>We are building a simple and organised experience around everyday food needs.</p>
+        </div>
+        <div class="card-grid">
+            <article class="info-card reveal">
+                <div class="feature-icon">▤</div>
+                <h3>Organised Food Baskets</h3>
+                <p>Explore different budget levels and choose a basket option that matches your household needs.</p>
+            </article>
+            <article class="info-card reveal">
+                <div class="feature-icon">₦</div>
+                <h3>Budget Flexibility</h3>
+                <p>Build a custom food request around your available budget and preferred items.</p>
+            </article>
+            <article class="info-card reveal">
+                <div class="feature-icon">◷</div>
+                <h3>Payment Discussions</h3>
+                <p>Ask about approved instalment arrangements and receive the agreed payment schedule before proceeding.</p>
+            </article>
+        </div>
+    </div>
 </section>
 
 <!-- PACKAGES -->
+<section class="section packages-section" id="packages">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Choose Your Basket</span>
+            <h2>Food baskets for different budgets.</h2>
+            <p>Explore the available price categories. Final contents, quantities, brands and prices will be confirmed before payment.</p>
+        </div>
 
-<section class="packages-section" id="packages">
+        <div class="package-tools">
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="search" id="packageSearch" placeholder="Search food baskets...">
+            </div>
+            <span class="package-count" id="packageCount">20 basket options</span>
+        </div>
 
-<div class="container">
+        <div class="package-grid" id="packageGrid"></div>
 
-<div class="section-heading reveal">
-
-<div class="eyebrow">NURVEX FOOD BASKETS</div>
-
-<h2>Find a basket that fits your budget.</h2>
-
-<p>
-Choose from 20 available budget levels. Actual contents and quantities will be confirmed before payment.
-</p>
-
-</div>
-
-<div class="package-controls">
-
-<input
-type="search"
-id="packageSearch"
-placeholder="Search food baskets..."
->
-
-<select id="packageFilter">
-<option value="all">All budgets</option>
-<option value="low">₦5,000 – ₦25,000</option>
-<option value="middle">₦30,000 – ₦60,000</option>
-<option value="high">₦65,000 – ₦100,000</option>
-</select>
-
-</div>
-
-<div class="package-grid" id="packagesGrid"></div>
-
-</div>
-
+        <p style="text-align:center;color:var(--muted);font-size:11px;margin-top:25px">
+            Product photos are illustrative. Actual food items, brands, sizes, quantities and final package details are subject to supplier availability and confirmation.
+        </p>
+    </div>
 </section>
 
 <!-- CUSTOM BUDGET -->
+<section class="section custom-section" id="custom">
+    <div class="container custom-grid">
+        <div class="custom-copy reveal">
+            <span class="eyebrow" style="background:rgba(255,255,255,.13);color:#fff">Your Budget, Your Choice</span>
+            <h2>Build your own food basket.</h2>
+            <p>
+                Have a particular amount in mind? Tell us your budget and the food
+                items you want. We will review your request and communicate what
+                can be arranged.
+            </p>
+            <div class="custom-points">
+                <span>✓ Choose your own food items.</span>
+                <span>✓ Specify preferred quantities.</span>
+                <span>✓ Discuss an approved instalment arrangement.</span>
+                <span>✓ Receive confirmation before making payment.</span>
+            </div>
+        </div>
 
-<section id="custom">
+        <form class="custom-form reveal" id="customForm">
+            <h3>Build My Budget</h3>
+            <p>Complete the details below to send your request.</p>
 
-<div class="container custom-layout">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="customerName">Full Name *</label>
+                    <input id="customerName" required placeholder="Your full name">
+                </div>
+                <div class="field">
+                    <label for="customerPhone">Phone Number *</label>
+                    <input id="customerPhone" type="tel" required placeholder="080...">
+                </div>
+            </div>
 
-<div class="reveal">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="budgetAmount">Your Budget (₦) *</label>
+                    <input id="budgetAmount" type="number" min="5000" max="100000" required placeholder="5000">
+                </div>
+                <div class="field">
+                    <label for="fulfilment">Fulfilment Method *</label>
+                    <select id="fulfilment" required>
+                        <option value="">Select option</option>
+                        <option>Pickup</option>
+                        <option>Home Delivery</option>
+                    </select>
+                </div>
+            </div>
 
-<div class="section-heading">
+            <div class="field">
+                <label for="foodItems">Food Items and Quantities *</label>
+                <textarea id="foodItems" required placeholder="Example: Rice, beans, garri, vegetable oil... Include preferred quantities where possible."></textarea>
+            </div>
 
-<div class="eyebrow">YOUR BUDGET, YOUR CHOICE</div>
+            <div class="field">
+                <label for="paymentPlan">Preferred Payment Arrangement</label>
+                <select id="paymentPlan">
+                    <option>Full payment</option>
+                    <option>Request an approved instalment arrangement</option>
+                </select>
+            </div>
 
-<h2>Build a basket around what you need.</h2>
+            <div class="field">
+                <label for="extraInfo">Additional Information</label>
+                <textarea id="extraInfo" placeholder="Any other details you want us to know..."></textarea>
+            </div>
 
-<p>
-Have specific food items in mind? Tell us what you need, your preferred budget and how you would like your order fulfilled.
-</p>
-
-</div>
-
-<img
-class="custom-image"
-src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=85"
-alt="Fresh food ingredients"
->
-
-</div>
-
-<div class="form-card reveal">
-
-<h3 style="font-size:23px;margin-bottom:8px">Build My Budget</h3>
-
-<p style="font-size:12px;color:var(--muted);margin-bottom:23px">
-Complete the details below to send your request.
-</p>
-
-<form id="customForm">
-
-<div class="form-group">
-<label for="customName">Your full name</label>
-<input id="customName" required placeholder="Enter your name">
-</div>
-
-<div class="form-group">
-<label for="customPhone">Phone number</label>
-<input id="customPhone" type="tel" required placeholder="080XXXXXXXX">
-</div>
-
-<div class="form-group">
-<label for="customAmount">Your budget (₦)</label>
-<input id="customAmount" type="number" min="5000" max="100000" required placeholder="Minimum ₦5,000">
-</div>
-
-<div class="form-group">
-<label for="customItems">Items you want</label>
-<textarea id="customItems" required placeholder="List your preferred food items and quantities..."></textarea>
-</div>
-
-<div class="form-group">
-<label for="customDelivery">Fulfilment preference</label>
-<select id="customDelivery" required>
-<option value="">Select preference</option>
-<option value="Pickup">Pickup</option>
-<option value="Home delivery">Home delivery</option>
-</select>
-</div>
-
-<div class="form-group">
-<label for="customNotes">Additional information</label>
-<textarea id="customNotes" placeholder="Any other information?"></textarea>
-</div>
-
-<div style="background:var(--green-light);padding:15px;border-radius:12px;margin-bottom:20px;font-size:12px">
-<strong>Registration fee: ₦500</strong>
-<br>
-This fee is separate from your food budget.
-</div>
-
-<button type="submit" class="btn btn-primary full-width">
-Continue With My Request →
-</button>
-
-</form>
-
-</div>
-
-</div>
-
+            <button type="submit" class="btn btn-primary full-width">Continue to Order Assistance →</button>
+            <p class="form-disclaimer">
+                A ₦500 registration fee applies to custom food baskets. This fee is separate from your food budget and is non-refundable. Your request is subject to review and availability.
+            </p>
+        </form>
+    </div>
 </section>
 
 <!-- MARKET -->
+<section class="section" id="market">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">NURVEX Market</span>
+            <h2>Explore everyday grocery categories.</h2>
+            <p>Browse the types of food and household essentials you may request through NURVEX Market.</p>
+        </div>
 
-<section class="market-section" id="market">
+        <div class="market-grid">
+            <article class="market-card reveal">
+                <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=80" alt="Rice">
+                <div><h3>Rice & Grains</h3><p>Rice, maize and other grains</p></div>
+            </article>
+            <article class="market-card reveal">
+                <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=700&q=80" alt="Beans">
+                <div><h3>Beans & Legumes</h3><p>Beans and protein-rich staples</p></div>
+            </article>
+            <article class="market-card reveal">
+                <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=80" alt="Cooking oil">
+                <div><h3>Cooking Essentials</h3><p>Oils and kitchen necessities</p></div>
+            </article>
+            <article class="market-card reveal">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Vegetables">
+                <div><h3>Food Ingredients</h3><p>Ingredients for everyday meals</p></div>
+            </article>
+            <article class="market-card reveal">
+                <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=700&q=80" alt="Flour">
+                <div><h3>Flour & Swallow</h3><p>Flour and local food staples</p></div>
+            </article>
+            <article class="market-card reveal">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80" alt="Packaged food">
+                <div><h3>Packaged Foods</h3><p>Selected packaged food products</p></div>
+            </article>
+            <article class="market-card reveal">
+                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80" alt="Fresh produce">
+                <div><h3>Fresh Produce</h3><p>Selected fresh food items</p></div>
+            </article>
+            <article class="market-card reveal">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Household food essentials">
+                <div><h3>Other Essentials</h3><p>Other approved grocery requests</p></div>
+            </article>
+        </div>
 
-<div class="container">
-
-<div class="section-heading reveal">
-
-<div class="eyebrow">NURVEX MARKET</div>
-
-<h2>Explore everyday food categories.</h2>
-
-<p>
-Browse the categories below and contact our team to enquire about available products.
-</p>
-
-</div>
-
-<div class="market-grid" id="marketGrid"></div>
-
-</div>
-
+        <div style="text-align:center;margin-top:30px">
+            <button class="btn btn-primary" onclick="openMarketRequest()">Request a Market Item →</button>
+        </div>
+    </div>
 </section>
 
 <!-- HOW IT WORKS -->
-
-<section id="how">
-
-<div class="container">
-
-<div class="section-heading reveal">
-
-<div class="eyebrow">SIMPLE PROCESS</div>
-
-<h2>How NURVEX works.</h2>
-
-<p>
-A straightforward process from selecting your basket to receiving your order.
-</p>
-
-</div>
-
-<div class="steps-grid">
-
-<div class="step-card reveal">
-<div class="step-number">01</div>
-<h3>Choose Your Basket</h3>
-<p>Explore the available packages or build a custom basket.</p>
-</div>
-
-<div class="step-card reveal">
-<div class="step-number">02</div>
-<h3>Submit Your Request</h3>
-<p>Provide your contact details and preferred fulfilment option.</p>
-</div>
-
-<div class="step-card reveal">
-<div class="step-number">03</div>
-<h3>Confirm & Pay</h3>
-<p>Receive confirmation of actual contents, prices and payment instructions.</p>
-</div>
-
-<div class="step-card reveal">
-<div class="step-number">04</div>
-<h3>Fulfil Your Order</h3>
-<p>Arrange collection or delivery after full payment is verified.</p>
-</div>
-
-</div>
-
-</div>
-
+<section class="section" id="how" style="background:var(--surface2)">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Simple Process</span>
+            <h2>How NURVEX works.</h2>
+            <p>A clear process from selecting your food basket to receiving your order.</p>
+        </div>
+        <div class="steps-grid">
+            <article class="step-card reveal">
+                <div class="step-number">01</div>
+                <h3>Choose an Option</h3>
+                <p>Select a fixed food basket or build your own budget.</p>
+            </article>
+            <article class="step-card reveal">
+                <div class="step-number">02</div>
+                <h3>Submit Your Request</h3>
+                <p>Provide your contact details and preferred food items.</p>
+            </article>
+            <article class="step-card reveal">
+                <div class="step-number">03</div>
+                <h3>Confirm the Details</h3>
+                <p>Receive confirmation of items, availability, fees and payment arrangements.</p>
+            </article>
+            <article class="step-card reveal">
+                <div class="step-number">04</div>
+                <h3>Complete Payment</h3>
+                <p>After payment is verified, arrange pickup or delivery as agreed.</p>
+            </article>
+        </div>
+    </div>
 </section>
 
 <!-- PAYMENT -->
+<section class="section payment-section" id="payment">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Payment Information</span>
+            <h2>Clear payment. Verified orders.</h2>
+            <p>Always confirm your order details and payment instructions before transferring money.</p>
+        </div>
 
-<section id="payment">
+        <div class="payment-grid">
+            <div class="payment-card reveal">
+                <h3>Direct Bank Transfer</h3>
+                <p>Use the official NURVEX payment account after your order has been reviewed and confirmed.</p>
+                <div class="account-box">
+                    <small>Account Name</small>
+                    <b>ONLINEFLOWS</b>
+                    <small style="margin-top:10px">Account Number</small>
+                    <strong id="opayNumber">6112477967</strong>
+                    <small style="margin-top:10px">Bank</small>
+                    <b>OPay</b>
+                </div>
+                <button class="btn btn-primary full-width" id="copyAccount">Copy Account Number</button>
+            </div>
 
-<div class="container">
+            <div class="payment-card reveal">
+                <h3>Flutterwave Payment Assistance</h3>
+                <p>
+                    If you prefer to pay through Flutterwave, contact the NURVEX
+                    team to receive the appropriate payment instructions for your order.
+                </p>
+                <a href="https://wa.me/2347047271670?s=t?text=Hello%20NURVEX%2C%20I%20need%20Flutterwave%20payment%20assistance."
+                   target="_blank" rel="noopener" class="btn btn-primary full-width">
+                    Request Flutterwave Assistance
+                </a>
+                <div class="warning" style="margin-top:17px">
+                    Important: Payment screenshots are not proof of successful payment.
+                    Orders are confirmed only after the actual transaction has been
+                    verified through the receiving account or payment provider.
+                </div>
+            </div>
+        </div>
 
-<div class="payment-box reveal">
-
-<div>
-
-<div class="eyebrow" style="color:#f3bd72">PAYMENT INFORMATION</div>
-
-<h2>Simple and transparent payment.</h2>
-
-<p>
-Payment details are provided after your order is confirmed. Always verify the recipient and amount before transferring.
-</p>
-
-<p style="margin-top:15px">
-A payment screenshot is not final proof of payment. Your payment must be verified before order fulfilment.
-</p>
-
-</div>
-
-<div class="account-card">
-
-<span>ACCOUNT NAME</span>
-<strong>ONLINEFLOWS</strong>
-
-<span>BANK / PAYMENT PROVIDER</span>
-<strong>OPay</strong>
-
-<span>ACCOUNT NUMBER</span>
-<strong id="accountNumber">6112477967</strong>
-
-<button class="btn btn-gold full-width" id="copyAccount">
-Copy Account Number
-</button>
-
-<a
-href="https://wa.me/2347047271670?s=t"
-target="_blank"
-class="btn btn-outline full-width"
-style="margin-top:12px;color:white;border-color:rgba(255,255,255,.4)"
->
-Request Payment Assistance
-</a>
-
-</div>
-
-</div>
-
-</div>
-
+        <div class="warning" style="max-width:850px;margin:22px auto 0">
+            Do not send money to an unofficial personal account. Confirm the order reference,
+            exact amount and payment instructions with NURVEX before transferring.
+        </div>
+    </div>
 </section>
 
-<!-- INSTALMENTS -->
+<!-- PAYMENT PLANS -->
+<section class="section">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Payment Flexibility</span>
+            <h2>Plan your payments responsibly.</h2>
+            <p>Customers can ask about full payment or an approved instalment arrangement.</p>
+        </div>
+        <div class="card-grid">
+            <article class="info-card reveal">
+                <div class="feature-icon">₦</div>
+                <h3>Full Payment</h3>
+                <p>Pay the confirmed order amount in full and proceed with the agreed fulfilment process after verification.</p>
+            </article>
+            <article class="info-card reveal">
+                <div class="feature-icon">◷</div>
+                <h3>Approved Instalments</h3>
+                <p>Discuss a suitable payment schedule with the team. Deposits, deadlines and balances must be agreed before payment.</p>
+            </article>
+            <article class="info-card reveal">
+                <div class="feature-icon">✓</div>
+                <h3>Payment Verification</h3>
+                <p>Food baskets are released only after the full required amount has been received and verified.</p>
+            </article>
+        </div>
+    </div>
+</section>
 
-<section id="instalments">
+<!-- DELIVERY -->
+<section class="section">
+    <div class="container">
+        <div class="delivery-banner reveal">
+            <div class="delivery-copy">
+                <span class="eyebrow" style="background:rgba(255,255,255,.12);color:white">Convenient Fulfilment</span>
+                <h2>Pickup or home delivery.</h2>
+                <p>
+                    Choose your preferred fulfilment method when placing your request.
+                    Delivery availability and fees depend on your location, distance
+                    and order size.
+                </p>
+                <p style="margin-top:15px">
+                    Our initial service area is Wukari, Taraba State. Other locations
+                    are subject to confirmation.
+                </p>
+            </div>
+            <img class="delivery-image"
+                 src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=900&q=85"
+                 alt="Grocery shopping and food supplies">
+        </div>
+    </div>
+</section>
 
-<div class="container">
-
-<div class="section-heading reveal">
-
-<div class="eyebrow">FLEXIBLE ARRANGEMENTS</div>
-
-<h2>Payment arrangements may be available.</h2>
-
-<p>
-NURVEX may consider approved instalment arrangements. Each arrangement must be agreed before payment, including the deposit, balance and payment dates.
-</p>
-
-</div>
-
-<div class="feature-card reveal">
-
-<h3>Important payment condition</h3>
-
-<p>
-Food orders will not be released until the full agreed amount has been received and verified. Instalment arrangements are subject to approval.
-</p>
-
-</div>
-
-</div>
-
+<!-- TEAM -->
+<section class="section" id="team" style="background:var(--surface2)">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">People Behind NURVEX</span>
+            <h2>Our team and representatives.</h2>
+            <p>Contact the team for enquiries, order assistance and operational information.</p>
+        </div>
+        <div class="team-grid">
+            <article class="team-card reveal">
+                <div class="team-avatar">NF</div>
+                <h3>Nduka, Favour Chinecherem</h3>
+                <p>Founder / CEO</p>
+                <a class="btn btn-outline btn-small" href="https://wa.me/2347047271670" target="_blank" rel="noopener">Contact Founder</a>
+            </article>
+            <article class="team-card reveal">
+                <div class="team-avatar">NV</div>
+                <h3>Nwajesus, Victor Chukwuemeka</h3>
+                <p>Operations & Logistics Partner</p>
+                <a class="btn btn-outline btn-small" href="https://wa.me/2348130702433" target="_blank" rel="noopener">Contact Partner</a>
+            </article>
+            <article class="team-card reveal">
+                <div class="team-avatar">SR</div>
+                <h3>Sarah Raphael</h3>
+                <p>Customer Relations Partner</p>
+                <a class="btn btn-outline btn-small" href="https://wa.me/2347014638821" target="_blank" rel="noopener">Contact Partner</a>
+            </article>
+        </div>
+        <p style="text-align:center;color:var(--muted);font-size:11px;margin-top:20px">
+            Partners assist with customer enquiries and coordination. Payment verification and final order approval remain with authorised NURVEX management.
+        </p>
+    </div>
 </section>
 
 <!-- FAQ -->
-
-<section id="faq">
-
-<div class="container">
-
-<div class="section-heading reveal">
-
-<div class="eyebrow">NEED CLARIFICATION?</div>
-
-<h2>Frequently asked questions.</h2>
-
-</div>
-
-<div class="faq-list reveal">
-
-<details>
-<summary>Where does NURVEX currently operate?</summary>
-<p>NURVEX is initially focused on Wukari, Taraba State. Other locations will be considered based on availability and logistics.</p>
-</details>
-
-<details>
-<summary>Can I choose my own food items?</summary>
-<p>Yes. You can use the custom budget form to submit your preferred items and quantities. Availability will be confirmed.</p>
-</details>
-
-<details>
-<summary>Is the ₦500 registration fee included in the basket price?</summary>
-<p>No. The registration fee is separate from the selected food basket or custom food budget.</p>
-</details>
-
-<details>
-<summary>Can I pay in instalments?</summary>
-<p>Approved instalment arrangements may be available. The payment schedule must be agreed before the order is processed.</p>
-</details>
-
-<details>
-<summary>When will I receive my food?</summary>
-<p>Collection or delivery arrangements and expected processing times will be communicated after order confirmation.</p>
-</details>
-
-<details>
-<summary>Can I request home delivery?</summary>
-<p>Yes, subject to location and availability. Any delivery fee will be communicated before payment.</p>
-</details>
-
-</div>
-
-</div>
-
+<section class="section" id="faq">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="eyebrow">Frequently Asked Questions</span>
+            <h2>Questions? We've got answers.</h2>
+            <p>Some useful information before you place your request.</p>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is NURVEX? <span>+</span></button>
+                <div class="faq-answer">NURVEX is a food accessibility initiative offering organised food basket options, custom-budget requests and individual grocery purchase enquiries.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Where does NURVEX operate? <span>+</span></button>
+                <div class="faq-answer">The initial service area is Wukari, Taraba State. Requests from other locations may be considered after availability and delivery arrangements are confirmed.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I choose my own food items? <span>+</span></button>
+                <div class="faq-answer">Yes. You can use the custom budget form to list the items and quantities you prefer. Your request will be reviewed based on availability and your budget.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is there a registration fee? <span>+</span></button>
+                <div class="faq-answer">A ₦500 registration fee applies to fixed and custom food baskets. It is separate from the food cost and is non-refundable. Individual NURVEX Market product enquiries do not automatically attract this basket registration fee.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I pay in instalments? <span>+</span></button>
+                <div class="faq-answer">You may request an instalment arrangement. It must be reviewed and approved, with the deposit, payment dates and balance agreed before proceeding.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">When will I receive my food basket? <span>+</span></button>
+                <div class="faq-answer">Processing and fulfilment arrangements will be communicated after your order is confirmed. Timing depends on procurement, availability and your selected fulfilment method.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I receive my basket before completing payment? <span>+</span></button>
+                <div class="faq-answer">No. Food baskets are released only after the full required amount has been received and verified, including where an instalment arrangement has been approved.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Are the pictures the exact items I will receive? <span>+</span></button>
+                <div class="faq-answer">No. Images are illustrative. Actual brands, quantities, sizes and product availability will be confirmed before payment.</div>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- CONTACT -->
-
-<section id="contact">
-
-<div class="container">
-
-<div class="section-heading reveal">
-
-<div class="eyebrow">WE ARE HERE TO HELP</div>
-
-<h2>Connect with NURVEX.</h2>
-
-<p>
-Have questions about baskets, custom budgets, partnerships or orders? Contact our team.
-</p>
-
-</div>
-
-<div class="contact-grid">
-
-<div class="contact-card reveal">
-<h3>WhatsApp</h3>
-<p>Speak directly with our support team.</p>
-<a class="btn btn-primary" style="margin-top:15px" href="https://wa.me/2347047271670?s=t" target="_blank">Chat with us</a>
-</div>
-
-<div class="contact-card reveal">
-<h3>Email</h3>
-<p>onlineflowservice@gmail.com</p>
-<a class="btn btn-outline" style="margin-top:15px" href="mailto:onlineflowservice@gmail.com">Send an email</a>
-</div>
-
-<div class="contact-card reveal">
-<h3>Community</h3>
-<p>Join the NURVEX community for updates and announcements.</p>
-<a class="btn btn-outline" style="margin-top:15px" href="https://chat.whatsapp.com/JLemg1Mmb79BBYgTG1BZbA" target="_blank">Join community</a>
-</div>
-
-</div>
-
-</div>
-
+<section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+        <div class="reveal">
+            <span class="eyebrow" style="background:rgba(255,255,255,.13);color:white">Let's Talk</span>
+            <h2>We're ready to hear from you.</h2>
+            <p>
+                Have questions about food baskets, custom budgets, market products
+                or payment arrangements? Reach out to the NURVEX team.
+            </p>
+            <div class="contact-links">
+                <a href="https://wa.me/2347047271670" target="_blank" rel="noopener">◉ WhatsApp: +234 704 727 1670</a>
+                <a href="mailto:onlineflowservice@gmail.com">✉ onlineflowservice@gmail.com</a>
+                <a href="https://t.me/NurvexChannel" target="_blank" rel="noopener">➤ NURVEX Telegram Channel</a>
+                <a href="https://chat.whatsapp.com/JLemg1Mmb79BBYgTG1BZbA" target="_blank" rel="noopener">◉ Join our WhatsApp Community</a>
+            </div>
+        </div>
+        <div class="contact-box reveal">
+            <h3>Stay connected with NURVEX.</h3>
+            <p>
+                Join our community for updates, announcements, information about
+                upcoming services and other NURVEX developments.
+            </p>
+            <a href="https://chat.whatsapp.com/JLemg1Mmb79BBYgTG1BZbA" target="_blank" rel="noopener" class="btn btn-gold full-width">Join WhatsApp Community</a>
+            <a href="https://t.me/NurvexChannel" target="_blank" rel="noopener" class="btn btn-light full-width" style="margin-top:10px">Follow Telegram Channel</a>
+            <p style="margin-top:18px;font-size:11px">Support hours: 8:00 AM – 4:00 PM</p>
+        </div>
+    </div>
 </section>
 
 </main>
 
 <!-- FOOTER -->
-
-<footer>
-
-<div class="container">
-
-<div class="footer-grid">
-
-<div>
-<div class="brand" style="margin-bottom:20px">
-<div class="brand-mark">N</div>
-<div>
-<div class="brand-name" style="color:white">NURVEX</div>
-<span class="brand-tagline">NUTRITION MEETS AVAILABILITY</span>
-</div>
-</div>
-
-<p>
-Making food accessibility more convenient, organised and budget-conscious.
-</p>
-
-</div>
-
-<div class="footer-links">
-<h3>Explore</h3>
-<a href="#about">About</a>
-<a href="#packages">Food Baskets</a>
-<a href="#custom">Custom Budget</a>
-<a href="#market">Market</a>
-</div>
-
-<div class="footer-links">
-<h3>Connect</h3>
-<a href="https://wa.me/2347047271670?s=t">WhatsApp</a>
-<a href="https://t.me/NurvexChannel">Telegram</a>
-<a href="mailto:onlineflowservice@gmail.com">Email</a>
-<a href="#faq">FAQs</a>
-</div>
-
-</div>
-
-<div class="copyright">
-© <span id="year"></span> NURVEX. Powered by Onlineflows. All rights reserved.
-</div>
-
-</div>
-
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="brand">
+                    <div class="brand-mark">N</div>
+                    <div>
+                        <div class="brand-name">NURVEX</div>
+                        <span class="brand-tag">NUTRITION MEETS AVAILABILITY</span>
+                    </div>
+                </div>
+                <p style="font-size:12px;margin-top:15px;max-width:300px">
+                    Making everyday food access more organised, flexible and convenient.
+                </p>
+                <p style="font-size:11px;margin-top:12px">Powered by Onlineflows.</p>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <div class="footer-links">
+                    <a href="#about">About Us</a>
+                    <a href="#packages">Food Baskets</a>
+                    <a href="#custom">Custom Budget</a>
+                    <a href="#market">NURVEX Market</a>
+                    <a href="#how">How It Works</a>
+                </div>
+            </div>
+            <div>
+                <h4>Information</h4>
+                <div class="footer-links">
+                    <a href="#payment">Payment Information</a>
+                    <a href="#team">Our Team</a>
+                    <a href="#delivery">Delivery</a>
+                    <a href="#faq">FAQs</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> NURVEX. All rights reserved.</span>
+            <span>Nutrition Meets Availability.</span>
+        </div>
+    </div>
 </footer>
 
 <!-- MOBILE BOTTOM NAV -->
-
-<nav class="bottom-nav">
-
-<div class="bottom-nav-inner">
-
-<a href="#home" class="active">
-<svg><use href="#icon-home"/></svg>
-<span>Home</span>
-</a>
-
-<a href="#packages">
-<svg><use href="#icon-basket"/></svg>
-<span>Baskets</span>
-</a>
-
-<a href="#custom">
-<svg><use href="#icon-wallet"/></svg>
-<span>Budget</span>
-</a>
-
-<a href="#market">
-<svg><use href="#icon-store"/></svg>
-<span>Market</span>
-</a>
-
-<a href="#contact">
-<svg><use href="#icon-user"/></svg>
-<span>Contact</span>
-</a>
-
-</div>
-
+<nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="#home" class="active"><span>⌂</span>Home</a>
+    <a href="#packages"><span>▤</span>Baskets</a>
+    <a href="#custom"><span>＋</span>Budget</a>
+    <a href="#market"><span>▧</span>Market</a>
+    <a href="#contact"><span>☏</span>Contact</a>
 </nav>
 
-<!-- PARTNER MODAL -->
-
-<div class="modal" id="partnerModal">
-
-<div class="modal-box">
-
-<div class="modal-header">
-<h3>Choose a NURVEX representative</h3>
-<button class="close-modal" id="closePartnerModal">×</button>
-</div>
-
-<p style="font-size:12px;color:var(--muted);line-height:1.7">
-Select a representative to continue your enquiry. Payment should only be made to the confirmed central NURVEX account.
-</p>
-
-<div id="partnerSelectionList"></div>
-
-</div>
-
+<!-- SCROLL CONTROLS -->
+<div class="scroll-controls">
+    <button id="scrollTop" aria-label="Scroll to top">↑</button>
+    <button id="scrollBottom" aria-label="Scroll to bottom">↓</button>
 </div>
 
 <!-- TOAST -->
-
 <div class="toast" id="toast"></div>
 
-<!-- SCROLL CONTROLS -->
-
-<div class="scroll-controls">
-
-<button id="scrollTop" aria-label="Scroll to top">↑</button>
-<button id="scrollBottom" aria-label="Scroll to bottom">↓</button>
-
+<!-- PARTNER MODAL -->
+<div class="modal" id="partnerModal">
+    <div class="modal-card">
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+        <span class="eyebrow">Order Assistance</span>
+        <h3>Choose a NURVEX representative.</h3>
+        <p>Your order details will be prepared in a WhatsApp message. Choose a representative to continue.</p>
+        <div id="partnerOptions"></div>
+        <p style="margin-top:15px;font-size:10px">
+            Selecting a representative sends your request for assistance. It does not confirm an order or payment.
+        </p>
+    </div>
 </div>
 
 <script>
+"use strict";
 
-/* =====================================
-   CONFIGURATION
-===================================== */
+/* =========================================
+   NURVEX CONFIGURATION
+========================================= */
 
 const CONFIG = {
     registrationFee: 500,
     opayAccount: "6112477967",
-    whatsapp: "2347047271670",
-    flutterwavePaymentUrl: ""
+    flutterwavePaymentUrl: "",
+    whatsapp: "2347047271670"
 };
 
-/* =====================================
-   PACKAGE DATA
-===================================== */
-
-const packages = [
-    ["Mini Essentials",5000],
-    ["Essential",10000],
-    ["Value",15000],
-    ["Smart",20000],
-    ["Smart Plus",25000],
-    ["Complete",30000],
-    ["Family Starter",35000],
-    ["Family Value",40000],
-    ["Family Plus",45000],
-    ["Standard Household",50000],
-    ["Household Plus",55000],
-    ["Household Complete",60000],
-    ["Extended Household",65000],
-    ["Premium Household",70000],
-    ["Family Bulk",75000],
-    ["Large Household",80000],
-    ["Extended Family Plus",85000],
-    ["Premium Bulk",90000],
-    ["Large Family Plus",95000],
-    ["NURVEX Maximum",100000]
-];
-
-const packageImages = [
-    "photo-1542838132-92c53300491e",
-    "photo-1547592180-85f173990554",
-    "photo-1540420773420-3366772f4999",
-    "photo-1512621776951-a57141f2eefd",
-    "photo-1490645935967-10de6ba17061",
-    "photo-1505576399274-565b52d4ac71"
-];
-
-/* =====================================
-   MARKET DATA
-===================================== */
-
-const marketItems = [
-    ["Grains & Cereals","photo-1574323347407-f5e1ad6d020b"],
-    ["Rice & Pasta","photo-1586201375761-83865001e31c"],
-    ["Oils & Condiments","photo-1474979266404-7eaacbcd87c5"],
-    ["Tubers & Roots","photo-1518977676601-b53f82aba655"],
-    ["Fruits","photo-1619566636858-adf3ef46400b"],
-    ["Vegetables","photo-1540420773420-3366772f4999"],
-    ["Protein & Legumes","photo-1515543904379-3d757afe72e4"],
-    ["Household Essentials","photo-1608686207856-001b95cf60ca"]
-];
-
-/* =====================================
-   FORMAT CURRENCY
-===================================== */
-
-function money(value) {
-    return "₦" + Number(value).toLocaleString("en-NG");
-}
-
-/* =====================================
-   TOAST
-===================================== */
-
-let toastTimer;
-
-function showToast(message) {
-
-    const toast = document.getElementById("toast");
-
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    }, 3200);
-
-}
-
-/* =====================================
-   PACKAGE RENDERING
-===================================== */
-
-const packagesGrid = document.getElementById("packagesGrid");
-
-function renderPackages() {
-
-    const search = document.getElementById("packageSearch").value.toLowerCase();
-    const filter = document.getElementById("packageFilter").value;
-
-    packagesGrid.innerHTML = "";
-
-    const filtered = packages.filter((item,index) => {
-
-        const name = item[0].toLowerCase();
-        const price = item[1];
-
-        const matchesSearch = name.includes(search);
-
-        let matchesFilter = true;
-
-        if(filter === "low") {
-            matchesFilter = price <= 25000;
-        }
-
-        if(filter === "middle") {
-            matchesFilter = price >= 30000 && price <= 60000;
-        }
-
-        if(filter === "high") {
-            matchesFilter = price >= 65000;
-        }
-
-        return matchesSearch && matchesFilter;
-
-    });
-
-    if(filtered.length === 0) {
-
-        packagesGrid.innerHTML = `
-        <p style="grid-column:1/-1;text-align:center;padding:30px">
-        No matching baskets found.
-        </p>`;
-
-        return;
-
-    }
-
-    filtered.forEach((item) => {
-
-        const originalIndex = packages.indexOf(item);
-
-        const imageId = packageImages[originalIndex % packageImages.length];
-
-        const card = document.createElement("article");
-
-        card.className = "package-card reveal";
-
-        card.innerHTML = `
-
-        <div class="package-image">
-
-        <img
-        src="https://images.unsplash.com/${imageId}?auto=format&fit=crop&w=700&q=80"
-        alt="Illustrative food basket photograph"
-        loading="lazy"
-        >
-
-        <span class="package-number">
-        BASKET ${String(originalIndex+1).padStart(2,"0")}
-        </span>
-
-        </div>
-
-        <div class="package-content">
-
-        <h3>${item[0]}</h3>
-
-        <p>
-        A budget-based food basket. Final contents and quantities will be confirmed.
-        </p>
-
-        <div class="package-price">${money(item[1])}</div>
-
-        <button
-        class="btn btn-primary"
-        onclick="orderPackage(${originalIndex})"
-        >
-        Select Basket →
-        </button>
-
-        </div>
-
-        `;
-
-        packagesGrid.appendChild(card);
-
-    });
-
-    observeReveal();
-
-}
-
-document.getElementById("packageSearch").addEventListener("input",renderPackages);
-
-document.getElementById("packageFilter").addEventListener("change",renderPackages);
-
-renderPackages();
-
-/* =====================================
-   ORDER PACKAGE
-===================================== */
-
-let currentOrderMessage = "";
-
-function orderPackage(index) {
-
-    const item = packages[index];
-
-    currentOrderMessage =
-    `Hello NURVEX. I would like to enquire about the ${item[0]} basket priced at ${money(item[1])}.
-
-Registration fee: ${money(CONFIG.registrationFee)}
-
-Please confirm the actual contents, quantities, availability and payment instructions before I proceed.`;
-
-    openPartnerModal();
-
-}
-
-/* =====================================
-   PARTNER SELECTION
-===================================== */
-
 const partners = [
-
     {
         name:"Nduka, Favour Chinecherem",
         role:"Founder / CEO",
         phone:"2347047271670"
     },
-
     {
         name:"Nwajesus, Victor Chukwuemeka",
         role:"Operations & Logistics Partner",
         phone:"2348130702433"
     },
-
     {
         name:"Sarah Raphael",
         role:"Customer Relations Partner",
         phone:"2347014638821"
     }
-
 ];
 
-const partnerModal = document.getElementById("partnerModal");
+const packageNames = [
+    "Mini Essentials",
+    "Essential",
+    "Value",
+    "Smart",
+    "Smart Plus",
+    "Complete",
+    "Family Starter",
+    "Family Value",
+    "Family Plus",
+    "Standard Household",
+    "Household Plus",
+    "Household Complete",
+    "Extended Household",
+    "Premium Household",
+    "Family Bulk",
+    "Large Household",
+    "Extended Family Plus",
+    "Premium Bulk",
+    "Large Family Plus",
+    "NURVEX Maximum"
+];
 
-function openPartnerModal(message = currentOrderMessage) {
+const packageDescriptions = [
+    "An entry-level basket option for basic food needs.",
+    "A simple option for everyday food essentials.",
+    "A value-focused option for planned grocery purchases.",
+    "A balanced basket category for regular food shopping.",
+    "An expanded option for additional food essentials.",
+    "A broader basket category for household food planning.",
+    "A starting option for smaller family needs.",
+    "A value-oriented family food basket.",
+    "An expanded family basket category.",
+    "A standard household food basket option.",
+    "An extended option for household food needs.",
+    "A broader household grocery category.",
+    "An option for larger household requirements.",
+    "A premium household basket category.",
+    "A larger basket option for family planning.",
+    "A higher-budget household food category.",
+    "An expanded basket category for family needs.",
+    "A premium bulk basket category.",
+    "A larger family grocery basket option.",
+    "Our highest listed food basket budget category."
+];
 
-    currentOrderMessage = message;
+const packageImages = [
+    "photo-1542838132-92c53300491e",
+    "photo-1543083477-4f785aeafaa9",
+    "photo-1547592180-85f173990554",
+    "photo-1518843875459-f738682238a6",
+    "photo-1586201375761-83865001e31c",
+    "photo-1540420773420-3366772f4999",
+    "photo-1604719312566-8912e9c8a213",
+    "photo-1574323347407-f5e1ad6d020b",
+    "photo-1474979266404-7eaacbcd87c5",
+    "photo-1547592180-85f173990554"
+];
 
-    const list = document.getElementById("partnerSelectionList");
+/* =========================================
+   GENERAL HELPERS
+========================================= */
 
-    list.innerHTML = "";
+const $ = selector => document.querySelector(selector);
 
-    partners.forEach(partner => {
-
-        const button = document.createElement("button");
-
-        button.className = "partner-option";
-
-        button.innerHTML = `
-        <strong>${partner.name}</strong>
-        <small>${partner.role}</small>
-        `;
-
-        button.addEventListener("click",() => {
-
-            const url =
-            "https://wa.me/" +
-            partner.phone +
-            "?text=" +
-            encodeURIComponent(currentOrderMessage);
-
-            window.open(url,"_blank");
-
-            closePartnerModal();
-
-        });
-
-        list.appendChild(button);
-
-    });
-
-    partnerModal.classList.add("show");
-
-    document.body.style.overflow = "hidden";
-
+function money(value) {
+    return "₦" + Number(value).toLocaleString("en-NG");
 }
 
-function closePartnerModal() {
-
-    partnerModal.classList.remove("show");
-
-    document.body.style.overflow = "";
-
+function showToast(message) {
+    const toast = $("#toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove("show"), 2800);
 }
 
-document.getElementById("closePartnerModal").addEventListener("click",closePartnerModal);
+function makeWhatsAppUrl(phone, message) {
+    return "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+}
 
-partnerModal.addEventListener("click",event => {
+function openWhatsApp(phone, message) {
+    window.open(makeWhatsAppUrl(phone, message), "_blank", "noopener");
+}
 
-    if(event.target === partnerModal) {
-        closePartnerModal();
-    }
+/* =========================================
+   MOBILE SPLASH SCREEN
+========================================= */
 
-});
+(function initSplash() {
+    const splash = $("#splash");
+    if (!splash) return;
 
-/* =====================================
-   CUSTOM BUDGET
-===================================== */
-
-document.getElementById("customForm").addEventListener("submit",event => {
-
-    event.preventDefault();
-
-    const name = document.getElementById("customName").value.trim();
-
-    const phone = document.getElementById("customPhone").value.trim();
-
-    const amount = Number(document.getElementById("customAmount").value);
-
-    const items = document.getElementById("customItems").value.trim();
-
-    const delivery = document.getElementById("customDelivery").value;
-
-    const notes = document.getElementById("customNotes").value.trim();
-
-    if(amount < 5000 || amount > 100000) {
-
-        showToast("Your budget must be between ₦5,000 and ₦100,000.");
-
+    if (window.innerWidth > 760) {
+        splash.classList.add("hide");
         return;
-
     }
 
-    currentOrderMessage = `
-NURVEX CUSTOM BASKET REQUEST
+    const started = Date.now();
 
-Customer: ${name}
+    function dismissSplash() {
+        const elapsed = Date.now() - started;
+        const remaining = Math.max(0, 10000 - elapsed);
 
-Phone: ${phone}
-
-Food budget: ${money(amount)}
-
-Registration fee: ${money(CONFIG.registrationFee)}
-
-Total before delivery: ${money(amount + CONFIG.registrationFee)}
-
-Requested items:
-${items}
-
-Fulfilment preference: ${delivery}
-
-Additional information:
-${notes || "None"}
-
-Please confirm item availability, quantities, final pricing and payment instructions.
-`;
-
-    openPartnerModal(currentOrderMessage);
-
-});
-
-/* =====================================
-   MARKET RENDERING
-===================================== */
-
-const marketGrid = document.getElementById("marketGrid");
-
-marketItems.forEach(item => {
-
-    const card = document.createElement("a");
-
-    card.href = "https://wa.me/" + CONFIG.whatsapp +
-    "?text=" +
-    encodeURIComponent("Hello NURVEX. I would like to enquire about " + item[0] + ".");
-
-    card.target = "_blank";
-
-    card.className = "market-card reveal";
-
-    card.innerHTML = `
-
-    <img
-    src="https://images.unsplash.com/${item[1]}?auto=format&fit=crop&w=700&q=80"
-    alt="${item[0]}"
-    loading="lazy"
-    >
-
-    <h3>${item[0]}</h3>
-
-    `;
-
-    marketGrid.appendChild(card);
-
-});
-
-observeReveal();
-
-/* =====================================
-   MOBILE MENU
-===================================== */
-
-const menuToggle = document.getElementById("menuToggle");
-
-const mobileMenu = document.getElementById("mobileMenu");
-
-const menuOverlay = document.getElementById("menuOverlay");
-
-function openMenu() {
-
-    mobileMenu.classList.add("open");
-
-    menuOverlay.classList.add("show");
-
-    menuToggle.classList.add("active");
-
-    menuToggle.setAttribute("aria-expanded","true");
-
-    menuToggle.setAttribute("aria-label","Close navigation menu");
-
-    document.body.style.overflow = "hidden";
-
-}
-
-function closeMenu() {
-
-    mobileMenu.classList.remove("open");
-
-    menuOverlay.classList.remove("show");
-
-    menuToggle.classList.remove("active");
-
-    menuToggle.setAttribute("aria-expanded","false");
-
-    menuToggle.setAttribute("aria-label","Open navigation menu");
-
-    document.body.style.overflow = "";
-
-}
-
-menuToggle.addEventListener("click",() => {
-
-    if(mobileMenu.classList.contains("open")) {
-
-        closeMenu();
-
-    } else {
-
-        openMenu();
-
+        setTimeout(() => {
+            splash.classList.add("hide");
+        }, remaining);
     }
 
-});
+    window.addEventListener("load", dismissSplash, {once:true});
 
-menuOverlay.addEventListener("click",closeMenu);
+    // Fallback in case a resource prevents the load event.
+    setTimeout(() => splash.classList.add("hide"), 15000);
+})();
 
-mobileMenu.querySelectorAll("a").forEach(link => {
+/* =========================================
+   THEME TOGGLE
+========================================= */
 
-    link.addEventListener("click",closeMenu);
-
-});
-
-/* =====================================
-   DARK / LIGHT MODE
-===================================== */
-
-const themeToggle = document.getElementById("themeToggle");
+const themeToggle = $("#themeToggle");
 
 function setTheme(theme) {
-
-    document.documentElement.setAttribute("data-theme",theme);
-
-    localStorage.setItem("nurvex-theme",theme);
-
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("nurvex-theme", theme);
     themeToggle.textContent = theme === "dark" ? "☀" : "☾";
-
+    themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
 }
 
-const savedTheme = localStorage.getItem("nurvex-theme") || "light";
+const savedTheme = localStorage.getItem("nurvex-theme");
+setTheme(savedTheme === "dark" ? "dark" : "light");
 
-setTheme(savedTheme);
-
-themeToggle.addEventListener("click",() => {
-
+themeToggle.addEventListener("click", () => {
     const current = document.documentElement.getAttribute("data-theme");
-
     setTheme(current === "dark" ? "light" : "dark");
-
 });
 
-/* =====================================
-   COPY ACCOUNT NUMBER
-===================================== */
+/* =========================================
+   MOBILE MENU
+========================================= */
 
-document.getElementById("copyAccount").addEventListener("click",async() => {
+const drawer = $("#mobileDrawer");
 
-    try {
+$("#menuToggle").addEventListener("click", () => {
+    drawer.classList.add("open");
+});
 
-        await navigator.clipboard.writeText(CONFIG.opayAccount);
+$("#closeDrawer").addEventListener("click", () => {
+    drawer.classList.remove("open");
+});
 
-        showToast("Account number copied successfully.");
+drawer.addEventListener("click", event => {
+    if (event.target === drawer) drawer.classList.remove("open");
+});
 
-    } catch(error) {
+drawer.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => drawer.classList.remove("open"));
+});
 
-        showToast("Please copy the account number manually: " + CONFIG.opayAccount);
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        drawer.classList.remove("open");
+        closeModal();
+    }
+});
 
+/* =========================================
+   FOOD BASKET RENDERING
+========================================= */
+
+const packageGrid = $("#packageGrid");
+
+function renderPackages(searchTerm = "") {
+    packageGrid.innerHTML = "";
+
+    const filtered = packageNames
+        .map((name, index) => ({
+            name,
+            index,
+            price:(index + 1) * 5000,
+            description:packageDescriptions[index],
+            image:packageImages[index % packageImages.length]
+        }))
+        .filter(item => {
+            const search = searchTerm.toLowerCase();
+            return item.name.toLowerCase().includes(search) ||
+                   item.description.toLowerCase().includes(search) ||
+                   money(item.price).toLowerCase().includes(search);
+        });
+
+    $("#packageCount").textContent =
+        filtered.length + (filtered.length === 1 ? " basket option" : " basket options");
+
+    if (!filtered.length) {
+        packageGrid.innerHTML = `
+            <div style="grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)">
+                <h3>No matching basket found.</h3>
+                <p>Try another search term.</p>
+            </div>`;
+        return;
     }
 
+    filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "package-card reveal";
+
+        const image = document.createElement("img");
+        image.src = `https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=700&q=80`;
+        image.alt = item.name + " food basket";
+        image.loading = "lazy";
+        image.onerror = function() {
+            this.src = "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=80";
+        };
+
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "package-image";
+
+        const number = document.createElement("span");
+        number.className = "package-number";
+        number.textContent = "BASKET " + String(item.index + 1).padStart(2,"0");
+
+        imageWrap.append(image, number);
+
+        const body = document.createElement("div");
+        body.className = "package-body";
+
+        const title = document.createElement("h3");
+        title.textContent = item.name;
+
+        const description = document.createElement("p");
+        description.textContent = item.description;
+
+        const price = document.createElement("div");
+        price.className = "package-price";
+        price.textContent = money(item.price);
+
+        const button = document.createElement("button");
+        button.className = "btn btn-primary";
+        button.textContent = "Select Basket →";
+        button.addEventListener("click", () => orderPackage(item));
+
+        body.append(title, description, price, button);
+        card.append(imageWrap, body);
+        packageGrid.appendChild(card);
+    });
+
+    observeReveals();
+}
+
+renderPackages();
+
+$("#packageSearch").addEventListener("input", event => {
+    renderPackages(event.target.value.trim());
 });
 
-/* =====================================
+/* =========================================
+   PARTNER MODAL
+========================================= */
+
+let pendingOrderMessage = "";
+
+function openPartnerModal(message) {
+    pendingOrderMessage = message;
+
+    const options = $("#partnerOptions");
+    options.innerHTML = "";
+
+    partners.forEach(partner => {
+        const button = document.createElement("button");
+        button.className = "partner-option";
+
+        const details = document.createElement("span");
+        const name = document.createElement("strong");
+        name.textContent = partner.name;
+
+        const role = document.createElement("small");
+        role.textContent = partner.role;
+
+        details.append(name, role);
+
+        const action = document.createElement("b");
+        action.textContent = "CONTACT →";
+
+        button.append(details, action);
+
+        button.addEventListener("click", () => {
+            openWhatsApp(partner.phone, pendingOrderMessage);
+            closeModal();
+        });
+
+        options.appendChild(button);
+    });
+
+    $("#partnerModal").classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    $("#partnerModal").classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+$("#partnerModal").addEventListener("click", event => {
+    if (event.target === $("#partnerModal")) closeModal();
+});
+
+/* =========================================
+   FIXED BASKET ORDER
+========================================= */
+
+function orderPackage(item) {
+    const message =
+`Hello NURVEX,
+
+I am interested in ordering the following food basket.
+
+Basket: ${item.name}
+Basket Budget: ${money(item.price)}
+Registration Fee: ${money(CONFIG.registrationFee)}
+Total Before Delivery: ${money(item.price + CONFIG.registrationFee)}
+
+Please provide the confirmed basket contents, quantities, brands, availability and payment instructions.
+
+Thank you.`;
+
+    openPartnerModal(message);
+}
+
+/* =========================================
+   CUSTOM BUDGET FORM
+========================================= */
+
+$("#customForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = $("#customerName").value.trim();
+    const phone = $("#customerPhone").value.trim();
+    const amount = Number($("#budgetAmount").value);
+    const fulfilment = $("#fulfilment").value;
+    const items = $("#foodItems").value.trim();
+    const payment = $("#paymentPlan").value;
+    const extra = $("#extraInfo").value.trim();
+
+    if (!name || !phone || !items || !fulfilment) {
+        showToast("Please complete all required fields.");
+        return;
+    }
+
+    if (!/^[0-9+\s()-]{7,18}$/.test(phone)) {
+        showToast("Please enter a valid phone number.");
+        return;
+    }
+
+    if (!Number.isFinite(amount) || amount < 5000 || amount > 100000) {
+        showToast("Your budget must be between ₦5,000 and ₦100,000.");
+        return;
+    }
+
+    const total = amount + CONFIG.registrationFee;
+
+    const message =
+`Hello NURVEX,
+
+I would like to make a CUSTOM FOOD BASKET REQUEST.
+
+CUSTOMER DETAILS
+Name: ${name}
+Phone: ${phone}
+
+BUDGET DETAILS
+Food Budget: ${money(amount)}
+Registration Fee: ${money(CONFIG.registrationFee)}
+Total Before Delivery: ${money(total)}
+
+FOOD ITEMS / QUANTITIES
+${items}
+
+FULFILMENT
+${fulfilment}
+
+PAYMENT PREFERENCE
+${payment}
+
+ADDITIONAL INFORMATION
+${extra || "None"}
+
+Please review my request and confirm availability, actual quantities, final pricing and payment arrangements.
+
+Thank you.`;
+
+    openPartnerModal(message);
+});
+
+/* =========================================
+   MARKET REQUEST
+========================================= */
+
+function openMarketRequest() {
+    const message =
+`Hello NURVEX,
+
+I would like to enquire about purchasing an individual product through NURVEX Market.
+
+Please let me know the available products, brands, quantities and prices.
+
+Thank you.`;
+
+    openPartnerModal(message);
+}
+
+/* =========================================
+   COPY ACCOUNT NUMBER
+========================================= */
+
+$("#copyAccount").addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(CONFIG.opayAccount);
+        showToast("OPay account number copied.");
+    } catch (error) {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = CONFIG.opayAccount;
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        document.execCommand("copy");
+        temporaryInput.remove();
+        showToast("Account number copied.");
+    }
+});
+
+/* =========================================
+   FAQ ACCORDION
+========================================= */
+
+document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const wasOpen = item.classList.contains("open");
+
+        document.querySelectorAll(".faq-item").forEach(faq => {
+            faq.classList.remove("open");
+        });
+
+        if (!wasOpen) item.classList.add("open");
+    });
+});
+
+/* =========================================
    SCROLL CONTROLS
-===================================== */
+========================================= */
 
-document.getElementById("scrollTop").addEventListener("click",() => {
-
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
-    });
-
+$("#scrollTop").addEventListener("click", () => {
+    window.scrollTo({top:0,behavior:"smooth"});
 });
 
-document.getElementById("scrollBottom").addEventListener("click",() => {
-
+$("#scrollBottom").addEventListener("click", () => {
     window.scrollTo({
-        top:document.body.scrollHeight,
+        top:document.documentElement.scrollHeight,
         behavior:"smooth"
     });
-
 });
 
-/* =====================================
-   SCROLL REVEAL
-===================================== */
+/* =========================================
+   SCROLL REVEAL ANIMATIONS
+========================================= */
 
 let revealObserver;
 
-function observeReveal() {
-
-    if(!("IntersectionObserver" in window)) {
-
-        document.querySelectorAll(".reveal").forEach(element => {
-            element.classList.add("visible");
-        });
-
+function observeReveals() {
+    if (!("IntersectionObserver" in window)) {
+        document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
         return;
-
     }
 
-    if(revealObserver) {
-        revealObserver.disconnect();
-    }
+    if (revealObserver) revealObserver.disconnect();
 
     revealObserver = new IntersectionObserver(entries => {
-
         entries.forEach(entry => {
-
-            if(entry.isIntersecting) {
-
+            if (entry.isIntersecting) {
                 entry.target.classList.add("visible");
-
                 revealObserver.unobserve(entry.target);
-
             }
-
         });
+    }, {threshold:0.08});
 
-    },{
-
-        threshold:.12
-
+    document.querySelectorAll(".reveal:not(.visible)").forEach(el => {
+        revealObserver.observe(el);
     });
-
-    document.querySelectorAll(".reveal:not(.visible)").forEach(element => {
-
-        revealObserver.observe(element);
-
-    });
-
 }
 
-observeReveal();
+observeReveals();
 
-/* =====================================
-   ACTIVE NAVIGATION
-===================================== */
+/* =========================================
+   ACTIVE MOBILE NAVIGATION
+========================================= */
 
-const allSections = document.querySelectorAll("main section[id]");
-
+const sections = document.querySelectorAll("main section[id]");
 const bottomLinks = document.querySelectorAll(".bottom-nav a");
 
-const sectionObserver = new IntersectionObserver(entries => {
-
+const navObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-
-        if(entry.isIntersecting) {
-
+        if (entry.isIntersecting) {
             bottomLinks.forEach(link => {
-
                 link.classList.toggle(
                     "active",
                     link.getAttribute("href") === "#" + entry.target.id
                 );
-
             });
-
         }
-
     });
-
-},{
-    rootMargin:"-35% 0px -55% 0px"
+}, {
+    rootMargin:"-30% 0px -55% 0px"
 });
 
-allSections.forEach(section => {
+sections.forEach(section => navObserver.observe(section));
 
-    sectionObserver.observe(section);
-
-});
-
-/* =====================================
-   ESCAPE KEY
-===================================== */
-
-document.addEventListener("keydown",event => {
-
-    if(event.key === "Escape") {
-
-        closeMenu();
-
-        closePartnerModal();
-
-    }
-
-});
-
-/* =====================================
+/* =========================================
    FOOTER YEAR
-===================================== */
+========================================= */
 
-document.getElementById("year").textContent = new Date().getFullYear();
+$("#year").textContent = new Date().getFullYear();
 
+/* =========================================
+   IMAGE FALLBACKS
+========================================= */
+
+document.querySelectorAll("img").forEach(img => {
+    img.addEventListener("error", function() {
+        if (this.dataset.fallbackUsed) return;
+        this.dataset.fallbackUsed = "true";
+        this.style.background = "#dce9df";
+    });
+});
 </script>
 
 </body>
