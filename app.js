@@ -64,7 +64,7 @@ function hideSplashScreen() {
 
 function startSplashScreen() {
 
-    const minimumDelay = 2000;
+    const minimumDelay = 10000;
 
     const startTime = Date.now();
 
@@ -96,7 +96,7 @@ function startSplashScreen() {
     }
 
     // Fallback in case an external resource delays the load event.
-    setTimeout(hideSplashScreen, 8000);
+    setTimeout(hideSplashScreen, 15000);
 
 }
 
