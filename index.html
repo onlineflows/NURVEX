@@ -530,9 +530,26 @@ img {display:block;max-width:100%}
 @keyframes loadProgress {to{width:100%}}
 .loading-text {font-size:10px;color:#8b9a90;margin-top:10px}
 
-/* REVEAL */
-.reveal {opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}
-.reveal.visible {opacity:1;transform:translateY(0)}
+/* REVEAL - CONTENT ALWAYS VISIBLE */
+.reveal {
+    opacity:1 !important;
+    visibility:visible !important;
+    transform:none !important;
+    transition:opacity .65s ease, transform .65s ease;
+}
+
+.reveal.visible {
+    opacity:1;
+    visibility:visible;
+    transform:none;
+}
+
+/* Prevent hidden content if JavaScript fails */
+section,
+section .container,
+section .reveal {
+    visibility:visible;
+}
 
 @media(max-width:1000px) {
     .desktop-nav {gap:13px}
@@ -595,6 +612,33 @@ img {display:block;max-width:100%}
 }
 @media(prefers-reduced-motion:reduce) {
     *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+/* NURVEX CONTENT VISIBILITY PROTECTION */
+
+main {
+    display:block !important;
+}
+
+main section {
+    display:block;
+}
+
+.package-grid,
+.market-grid,
+.card-grid,
+.steps-grid,
+.payment-grid,
+.team-grid {
+    visibility:visible;
+}
+
+.package-card,
+.market-card,
+.info-card,
+.step-card,
+.payment-card,
+.team-card {
+    visibility:visible;
 }
 </style>
 </head>
@@ -1733,35 +1777,37 @@ $("#scrollBottom").addEventListener("click", () => {
 });
 
 /* =========================================
-   SCROLL REVEAL ANIMATIONS
+   SAFE SCROLL REVEAL ANIMATIONS
 ========================================= */
 
-let revealObserver;
-
 function observeReveals() {
-    if (!("IntersectionObserver" in window)) {
-        document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
-        return;
-    }
+    const elements = document.querySelectorAll(".reveal");
 
-    if (revealObserver) revealObserver.disconnect();
+    // Always show content, even when animations are unsupported.
+    elements.forEach(element => {
+        element.classList.add("visible");
+    });
 
-    revealObserver = new IntersectionObserver(entries => {
+    // Animation is optional; content visibility is not.
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add("visible");
-                revealObserver.unobserve(entry.target);
+                observer.unobserve(entry.target);
             }
         });
-    }, {threshold:0.08});
+    }, {
+        threshold: 0.05
+    });
 
-    document.querySelectorAll(".reveal:not(.visible)").forEach(el => {
-        revealObserver.observe(el);
+    elements.forEach(element => {
+        observer.observe(element);
     });
 }
 
 observeReveals();
-
 /* =========================================
    ACTIVE MOBILE NAVIGATION
 ========================================= */
