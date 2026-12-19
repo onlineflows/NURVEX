@@ -1,13 +1,249 @@
 /* =========================================
-   NURVEX WEBSITE CONFIGURATION
+   NURVEX CONFIGURATION
 ========================================= */
 
 const CONFIG = {
-    whatsapp: "2347047271670",
-    flutterwavePaymentUrl: "",
     registrationFee: 500,
-    opayAccount: "6112477967"
+    opayAccount: "6112477967",
+    flutterwavePaymentUrl: ""
 };
+
+
+/* =========================================
+   PARTNER DIRECTORY
+   Add future partners here.
+========================================= */
+
+const partners = [
+
+    {
+        name: "Nduka, Favour Chinecherem",
+        role: "Founder / CEO",
+        initials: "NF",
+        whatsapp: "2347047271670"
+    },
+
+    {
+        name: "Nwajesus, Victor Chukwuemeka",
+        role: "Operations & Logistics Partner",
+        initials: "NV",
+        whatsapp: "2348130702433"
+    },
+
+    {
+        name: "Sarah Raphael",
+        role: "Customer Relations Partner",
+        initials: "SR",
+        whatsapp: "2347014638821"
+    }
+
+];
+
+
+/* =========================================
+   SPLASH SCREEN
+========================================= */
+
+document.body.classList.add("splash-active");
+
+function hideSplashScreen() {
+
+    const splash = document.getElementById("splashScreen");
+
+    if (!splash || splash.classList.contains("hide")) return;
+
+    splash.classList.add("hide");
+
+    document.body.classList.remove("splash-active");
+
+    setTimeout(() => {
+        splash.style.display = "none";
+    }, 700);
+
+}
+
+function startSplashScreen() {
+
+    const minimumDelay = 2000;
+
+    const startTime = Date.now();
+
+    function finishLoading() {
+
+        const elapsed = Date.now() - startTime;
+
+        const remainingDelay = Math.max(
+            0,
+            minimumDelay - elapsed
+        );
+
+        setTimeout(hideSplashScreen, remainingDelay);
+
+    }
+
+    if (document.readyState === "complete") {
+
+        finishLoading();
+
+    } else {
+
+        window.addEventListener(
+            "load",
+            finishLoading,
+            { once: true }
+        );
+
+    }
+
+    // Fallback in case an external resource delays the load event.
+    setTimeout(hideSplashScreen, 8000);
+
+}
+
+startSplashScreen();
+
+
+/* =========================================
+   GENERAL HELPERS
+========================================= */
+
+function formatMoney(amount) {
+
+    return new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+    }).format(amount);
+
+}
+
+
+/* =========================================
+   PARTNER MODAL
+========================================= */
+
+const partnerModal = document.getElementById("partnerModal");
+
+const partnerList = document.getElementById("partnerSelectionList");
+
+const closePartnerModal = document.getElementById("closePartnerModal");
+
+const partnerModalOverlay = document.getElementById("partnerModalOverlay");
+
+let pendingWhatsAppMessage = "";
+
+
+function renderPartners() {
+
+    partnerList.innerHTML = "";
+
+    partners.forEach((partner, index) => {
+
+        const partnerCard = document.createElement("div");
+
+        partnerCard.className = "partner-option";
+
+        partnerCard.innerHTML = `
+            <div class="partner-avatar">
+                ${partner.initials}
+            </div>
+
+            <div class="partner-info">
+                <h3>${partner.name}</h3>
+                <p>${partner.role}</p>
+            </div>
+
+            <button
+                class="partner-contact-button"
+                type="button"
+                data-partner-index="${index}">
+                Contact
+            </button>
+        `;
+
+        partnerList.appendChild(partnerCard);
+
+    });
+
+}
+
+
+function openPartnerModal(message, title = "Choose a partner to contact") {
+
+    pendingWhatsAppMessage = message;
+
+    document.getElementById("partnerModalTitle").textContent = title;
+
+    renderPartners();
+
+    partnerModal.classList.add("active");
+
+    partnerModal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+function closeModal() {
+
+    partnerModal.classList.remove("active");
+
+    partnerModal.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+}
+
+
+closePartnerModal.addEventListener("click", closeModal);
+
+partnerModalOverlay.addEventListener("click", closeModal);
+
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeModal();
+    }
+
+});
+
+
+/* =========================================
+   CONTACT SELECTED PARTNER
+========================================= */
+
+partnerList.addEventListener("click", function(event) {
+
+    const button = event.target.closest(".partner-contact-button");
+
+    if (!button) return;
+
+    const index = Number(button.dataset.partnerIndex);
+
+    const selectedPartner = partners[index];
+
+    if (!selectedPartner) return;
+
+    const message = `
+Hello ${selectedPartner.name},
+
+${pendingWhatsAppMessage}
+
+I selected you as my preferred NURVEX contact person.
+
+Please assist me with this enquiry.
+`;
+
+    const whatsappURL =
+        `https://wa.me/${selectedPartner.whatsapp}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank", "noopener");
+
+    closeModal();
+
+});
 
 
 /* =========================================
@@ -15,6 +251,7 @@ const CONFIG = {
 ========================================= */
 
 const packages = [
+
     { name: "Mini Essentials", price: 5000, tag: "Starter" },
     { name: "Essential", price: 10000, tag: "Starter" },
     { name: "Value", price: 15000, tag: "Value" },
@@ -35,93 +272,36 @@ const packages = [
     { name: "Premium Bulk", price: 90000, tag: "Premium" },
     { name: "Large Family Plus", price: 95000, tag: "Premium" },
     { name: "NURVEX Maximum", price: 100000, tag: "Maximum" }
+
 ];
 
-
-/* =========================================
-   MARKET CATEGORIES
-========================================= */
-
-const marketItems = [
-    {
-        name: "Rice & Grains",
-        description: "Rice, beans, maize and other grain essentials."
-    },
-    {
-        name: "Cooking Ingredients",
-        description: "Cooking oil, palm oil, salt and seasoning."
-    },
-    {
-        name: "Garri & Swallow",
-        description: "Garri, semolina, flour and related essentials."
-    },
-    {
-        name: "Pasta & Noodles",
-        description: "Spaghetti, macaroni and instant noodles."
-    },
-    {
-        name: "Tomato Products",
-        description: "Tomato paste and related cooking ingredients."
-    },
-    {
-        name: "Breakfast Essentials",
-        description: "Milk powder, oats, cereals and breakfast foods."
-    },
-    {
-        name: "Spices & Seasoning",
-        description: "Ground crayfish, dry pepper and spices."
-    },
-    {
-        name: "Household Food Packs",
-        description: "Selected sealed food and grocery essentials."
-    }
-];
-
-
-/* =========================================
-   HELPERS
-========================================= */
-
-function formatMoney(amount) {
-    return new Intl.NumberFormat("en-NG", {
-        style: "currency",
-        currency: "NGN",
-        maximumFractionDigits: 0
-    }).format(amount);
-}
-
-function sendWhatsApp(message) {
-    const url =
-        `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
-
-    window.open(url, "_blank", "noopener");
-}
-
-
-/* =========================================
-   DISPLAY PACKAGES
-========================================= */
 
 const packagesGrid = document.getElementById("packagesGrid");
+
 
 function renderPackages(items) {
 
     packagesGrid.innerHTML = "";
 
     if (!items.length) {
+
         packagesGrid.innerHTML =
-            `<p class="empty-message">No matching food basket found.</p>`;
+            `<p>No matching food basket found.</p>`;
+
         return;
+
     }
 
-    items.forEach((item) => {
+    items.forEach(item => {
 
         const total = item.price + CONFIG.registrationFee;
 
         const card = document.createElement("article");
+
         card.className = "package-card";
 
         card.innerHTML = `
+
             <span class="package-tag">${item.tag}</span>
 
             <h3>${item.name}</h3>
@@ -139,54 +319,75 @@ function renderPackages(items) {
             <button class="btn btn-primary order-package">
                 Select Basket
             </button>
+
         `;
 
         card.querySelector("button").addEventListener("click", () => {
+
             orderPackage(item);
+
         });
 
         packagesGrid.appendChild(card);
+
     });
+
 }
 
 
 function orderPackage(item) {
 
-    const fullName = prompt("Enter your full name:");
+    const name = prompt("Enter your full name:");
 
-    if (!fullName || !fullName.trim()) return;
+    if (!name || !name.trim()) return;
 
     const phone = prompt("Enter your phone number:");
 
     if (!phone || !phone.trim()) return;
 
     const fulfilment = prompt(
-        "Choose fulfilment:\nType PICKUP or DELIVERY"
+        "Choose your fulfilment preference:\n\nType PICKUP or DELIVERY."
     );
 
-    if (!fulfilment) return;
+    if (!fulfilment || !fulfilment.trim()) return;
 
     const amount = item.price + CONFIG.registrationFee;
 
     const message = `
-NURVEX FOOD BASKET ORDER
 
-Package: ${item.name}
-Food basket price: ${formatMoney(item.price)}
-Registration fee: ${formatMoney(CONFIG.registrationFee)}
-Total before delivery: ${formatMoney(amount)}
+NURVEX FOOD BASKET ORDER ENQUIRY
 
-Customer name: ${fullName}
-Phone number: ${phone}
-Fulfilment: ${fulfilment}
+Selected Basket: ${item.name}
 
-Please confirm availability, basket contents, delivery arrangements and official payment instructions.
+Food Basket Price: ${formatMoney(item.price)}
+
+Registration Fee: ${formatMoney(CONFIG.registrationFee)}
+
+Total Before Delivery: ${formatMoney(amount)}
+
+Customer Name: ${name}
+
+Customer Phone: ${phone}
+
+Fulfilment Preference: ${fulfilment}
+
+Please assist me with this order.
+
+Kindly confirm the actual basket contents, quantities,
+availability, delivery arrangements and official
+payment instructions.
 
 This is an order enquiry, not a confirmed order.
+
 `;
 
-    sendWhatsApp(message);
+    openPartnerModal(
+        message,
+        "Choose who will assist with your basket"
+    );
+
 }
+
 
 renderPackages(packages);
 
@@ -196,58 +397,195 @@ renderPackages(packages);
 ========================================= */
 
 const packageSearch = document.getElementById("packageSearch");
+
 const packageFilter = document.getElementById("packageFilter");
+
 
 function filterPackages() {
 
     const searchValue = packageSearch.value.toLowerCase();
+
     const filterValue = packageFilter.value;
 
-    let filtered = packages.filter((item) =>
+    let filtered = packages.filter(item =>
         item.name.toLowerCase().includes(searchValue)
     );
 
     if (filterValue === "low") {
+
         filtered = filtered.filter(item => item.price <= 25000);
+
     }
 
     if (filterValue === "mid") {
+
         filtered = filtered.filter(item =>
             item.price >= 30000 && item.price <= 60000
         );
+
     }
 
     if (filterValue === "high") {
+
         filtered = filtered.filter(item => item.price >= 65000);
+
     }
 
     renderPackages(filtered);
+
 }
 
+
 packageSearch.addEventListener("input", filterPackages);
+
 packageFilter.addEventListener("change", filterPackages);
 
 
 /* =========================================
-   DISPLAY MARKET
+   CUSTOM BUDGET FORM
 ========================================= */
 
+document.getElementById("customForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("customName").value.trim();
+
+    const phone = document.getElementById("customPhone").value.trim();
+
+    const budget = Number(document.getElementById("customAmount").value);
+
+    const items = document.getElementById("customItems").value.trim();
+
+    const fulfilment = document.getElementById("customDelivery").value;
+
+    const notes = document.getElementById("customNotes").value.trim();
+
+
+    if (budget < 5000 || budget > 100000) {
+
+        alert("Please enter a budget between ₦5,000 and ₦100,000.");
+
+        return;
+
+    }
+
+
+    const total = budget + CONFIG.registrationFee;
+
+
+    const message = `
+
+NURVEX CUSTOM FOOD BASKET REQUEST
+
+Customer Name: ${name}
+
+Phone Number: ${phone}
+
+Food Budget: ${formatMoney(budget)}
+
+Registration Fee: ${formatMoney(CONFIG.registrationFee)}
+
+Total Before Delivery: ${formatMoney(total)}
+
+Preferred Fulfilment: ${fulfilment}
+
+Requested Food Items:
+
+${items}
+
+Additional Information:
+
+${notes || "None"}
+
+Please review my request and confirm availability,
+quantities and final pricing.
+
+This is a request only, not a confirmed order.
+
+`;
+
+
+    openPartnerModal(
+        message,
+        "Choose who will handle your custom request"
+    );
+
+});
+
+
+/* =========================================
+   MARKET
+========================================= */
+
+const marketItems = [
+
+    {
+        name: "Rice & Grains",
+        description: "Rice, beans, maize and other grain essentials."
+    },
+
+    {
+        name: "Cooking Ingredients",
+        description: "Cooking oil, palm oil, salt and seasoning."
+    },
+
+    {
+        name: "Garri & Swallow",
+        description: "Garri, semolina, flour and related essentials."
+    },
+
+    {
+        name: "Pasta & Noodles",
+        description: "Spaghetti, macaroni and instant noodles."
+    },
+
+    {
+        name: "Tomato Products",
+        description: "Tomato paste and related cooking ingredients."
+    },
+
+    {
+        name: "Breakfast Essentials",
+        description: "Milk powder, oats and breakfast foods."
+    },
+
+    {
+        name: "Spices & Seasoning",
+        description: "Ground crayfish, dry pepper and spices."
+    },
+
+    {
+        name: "Household Food Packs",
+        description: "Selected sealed food and grocery essentials."
+    }
+
+];
+
+
 const marketGrid = document.getElementById("marketGrid");
+
 
 function renderMarket(items) {
 
     marketGrid.innerHTML = "";
 
-    items.forEach((item) => {
+    items.forEach(item => {
 
         const card = document.createElement("div");
 
         card.className = "market-card";
 
         card.innerHTML = `
+
             <h3>${item.name}</h3>
+
             <p>${item.description}</p>
-            <button type="button">Enquire About Item</button>
+
+            <button type="button">
+                Enquire About Item
+            </button>
+
         `;
 
         card.querySelector("button").addEventListener("click", () => {
@@ -255,19 +593,27 @@ function renderMarket(items) {
             const message = `
 NURVEX MARKET ENQUIRY
 
-Product category: ${item.name}
+Product Category: ${item.name}
 
-I would like to enquire about the availability and current prices of products in this category.
+I would like to enquire about the availability
+and current prices of products in this category.
 
 Please provide the available options.
 `;
 
-            sendWhatsApp(message);
+            openPartnerModal(
+                message,
+                "Choose a partner for your market enquiry"
+            );
+
         });
 
         marketGrid.appendChild(card);
+
     });
+
 }
+
 
 renderMarket(marketItems);
 
@@ -276,65 +622,20 @@ renderMarket(marketItems);
    MARKET SEARCH
 ========================================= */
 
-document.getElementById("marketSearch").addEventListener("input", function () {
+document.getElementById("marketSearch").addEventListener("input", function() {
 
     const value = this.value.toLowerCase();
 
     const filtered = marketItems.filter(item =>
+
         item.name.toLowerCase().includes(value) ||
+
         item.description.toLowerCase().includes(value)
+
     );
 
     renderMarket(filtered);
-});
 
-
-/* =========================================
-   CUSTOM BUDGET FORM
-========================================= */
-
-document.getElementById("customForm").addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("customName").value.trim();
-    const phone = document.getElementById("customPhone").value.trim();
-    const budget = Number(document.getElementById("customAmount").value);
-    const items = document.getElementById("customItems").value.trim();
-    const fulfilment = document.getElementById("customDelivery").value;
-    const notes = document.getElementById("customNotes").value.trim();
-
-    if (budget < 5000 || budget > 100000) {
-        alert("Please enter a budget between ₦5,000 and ₦100,000.");
-        return;
-    }
-
-    const total = budget + CONFIG.registrationFee;
-
-    const message = `
-NURVEX CUSTOM FOOD BASKET REQUEST
-
-Customer name: ${name}
-Phone number: ${phone}
-
-Food budget: ${formatMoney(budget)}
-Registration fee: ${formatMoney(CONFIG.registrationFee)}
-Total before delivery: ${formatMoney(total)}
-
-Preferred fulfilment: ${fulfilment}
-
-Requested food items:
-${items}
-
-Additional notes:
-${notes || "None"}
-
-Please review my request and confirm item availability, quantities and final pricing.
-
-This is a request only. It is not a confirmed order.
-`;
-
-    sendWhatsApp(message);
 });
 
 
@@ -342,7 +643,7 @@ This is a request only. It is not a confirmed order.
    COPY OPAY ACCOUNT
 ========================================= */
 
-document.getElementById("copyAccount").addEventListener("click", async function () {
+document.getElementById("copyAccount").addEventListener("click", async function() {
 
     try {
 
@@ -351,12 +652,16 @@ document.getElementById("copyAccount").addEventListener("click", async function 
         this.textContent = "Account Number Copied";
 
         setTimeout(() => {
+
             this.textContent = "Copy Account Number";
+
         }, 2500);
 
     } catch (error) {
 
-        alert("Please copy the account number manually: " + CONFIG.opayAccount);
+        alert(
+            "Please copy manually: " + CONFIG.opayAccount
+        );
 
     }
 
@@ -364,10 +669,10 @@ document.getElementById("copyAccount").addEventListener("click", async function 
 
 
 /* =========================================
-   FLUTTERWAVE BUTTON
+   FLUTTERWAVE
 ========================================= */
 
-document.getElementById("flutterwaveButton").addEventListener("click", function () {
+document.getElementById("flutterwaveButton").addEventListener("click", function() {
 
     if (CONFIG.flutterwavePaymentUrl.trim()) {
 
@@ -379,8 +684,9 @@ document.getElementById("flutterwaveButton").addEventListener("click", function 
 
     } else {
 
-        sendWhatsApp(
-            "Hello NURVEX. I would like to request the official Flutterwave payment link for my order."
+        openPartnerModal(
+            "Hello NURVEX. I would like to request the official Flutterwave payment link for my order.",
+            "Choose a partner for payment assistance"
         );
 
     }
@@ -389,28 +695,36 @@ document.getElementById("flutterwaveButton").addEventListener("click", function 
 
 
 /* =========================================
-   PARTNERSHIP / VENDOR / AMBASSADOR
+   PARTNERSHIP ENQUIRIES
 ========================================= */
 
 document.querySelectorAll(".enquiry-link").forEach(button => {
 
-    button.addEventListener("click", function (event) {
+    button.addEventListener("click", function(event) {
 
         event.preventDefault();
 
         const type = this.dataset.type;
 
         const message = `
+
 NURVEX BUSINESS ENQUIRY
 
-Enquiry type: ${type}
+Enquiry Type: ${type}
 
-Hello NURVEX. I am interested in this opportunity.
+Hello NURVEX.
 
-Please provide more information about the requirements and next steps.
+I am interested in this opportunity.
+
+Please provide more information about
+the requirements and next steps.
+
 `;
 
-        sendWhatsApp(message);
+        openPartnerModal(
+            message,
+            "Choose a partner to contact"
+        );
 
     });
 
@@ -422,16 +736,23 @@ Please provide more information about the requirements and next steps.
 ========================================= */
 
 const menuToggle = document.getElementById("menuToggle");
+
 const navigation = document.getElementById("navigation");
 
+
 menuToggle.addEventListener("click", () => {
+
     navigation.classList.toggle("active");
+
 });
+
 
 navigation.querySelectorAll("a").forEach(link => {
 
     link.addEventListener("click", () => {
+
         navigation.classList.remove("active");
+
     });
 
 });
@@ -443,14 +764,16 @@ navigation.querySelectorAll("a").forEach(link => {
 
 document.querySelectorAll(".faq-list details").forEach(detail => {
 
-    detail.addEventListener("toggle", function () {
+    detail.addEventListener("toggle", function() {
 
         if (this.open) {
 
             document.querySelectorAll(".faq-list details").forEach(other => {
 
                 if (other !== this) {
+
                     other.open = false;
+
                 }
 
             });
@@ -471,16 +794,17 @@ document.getElementById("year").textContent =
 
 
 /* =========================================
-   SIMPLE REVEAL ANIMATION
+   SCROLL REVEAL ANIMATION
 ========================================= */
 
 const revealElements = document.querySelectorAll(
     ".step-card, .package-card, .market-card, .benefit-card, .person-card"
 );
 
+
 if ("IntersectionObserver" in window) {
 
-    const observer = new IntersectionObserver((entries) => {
+    const observer = new IntersectionObserver(entries => {
 
         entries.forEach(entry => {
 
@@ -497,6 +821,7 @@ if ("IntersectionObserver" in window) {
     }, {
         threshold: 0.12
     });
+
 
     revealElements.forEach(element => {
 
