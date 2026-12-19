@@ -1279,6 +1279,498 @@
                 overflow: hidden;
             }
         }
+        /* ===================================
+   NURVEX MODERN MOTION SYSTEM
+=================================== */
+
+:root {
+    --motion-ease: cubic-bezier(.22,1,.36,1);
+    --motion-duration: .65s;
+}
+
+/* Smooth page entrance */
+
+body {
+    animation: pageEnter .8s var(--motion-ease) both;
+}
+
+@keyframes pageEnter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Scroll reveal */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity .8s var(--motion-ease),
+        transform .8s var(--motion-ease);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered card animations */
+
+.package-card,
+.market-card,
+.benefit-card,
+.step-card {
+    transition:
+        transform .4s var(--motion-ease),
+        box-shadow .4s ease,
+        border-color .3s ease;
+}
+
+.package-card:hover,
+.market-card:hover,
+.benefit-card:hover,
+.step-card:hover {
+    transform: translateY(-9px) scale(1.015);
+    box-shadow: 0 25px 55px rgba(18,59,43,.16);
+}
+
+.package-card img,
+.market-card img {
+    transition: transform .7s var(--motion-ease);
+}
+
+.package-card:hover img,
+.market-card:hover img {
+    transform: scale(1.09);
+}
+
+/* Button interactions */
+
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform .25s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(18,59,43,.18);
+}
+
+.btn:active {
+    transform: scale(.96);
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255,255,255,.35);
+    border-radius: 50%;
+    transform: scale(0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn.ripple-active::after {
+    animation: ripple .6s ease-out;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(18);
+        opacity: 0;
+    }
+}
+
+/* Hero typography */
+
+.hero-copy h1 {
+    animation: heroTextIn 1s var(--motion-ease) both;
+}
+
+.hero-copy > p {
+    animation: heroTextIn 1.2s var(--motion-ease) both;
+}
+
+.hero-buttons {
+    animation: heroTextIn 1.4s var(--motion-ease) both;
+}
+
+@keyframes heroTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Hero image motion */
+
+.hero-image-wrap {
+    animation: imageFloatIn 1.1s var(--motion-ease) both;
+}
+
+@keyframes imageFloatIn {
+    from {
+        opacity: 0;
+        transform: translateX(45px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* Showcase section */
+
+.nurvex-showcase {
+    min-height: 420px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(4,24,15,.96), rgba(4,24,15,.55)),
+        url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=85")
+        center/cover;
+    color: white;
+}
+
+.showcase-content {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, 92%);
+    margin: auto;
+    padding: 65px 0;
+    animation: heroTextIn 1s var(--motion-ease);
+}
+
+.showcase-label {
+    color: #e9a044;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.showcase-content h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 1.05;
+    margin: 20px 0;
+}
+
+.showcase-content h2 span {
+    color: #e9a044;
+}
+
+.showcase-content p {
+    max-width: 440px;
+    color: rgba(255,255,255,.8);
+    line-height: 1.8;
+}
+
+.showcase-play {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid rgba(255,255,255,.5);
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(12px);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.showcase-play:hover {
+    background: white;
+    color: var(--green);
+    transform: translateY(-4px);
+}
+
+.play-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e9a044;
+    color: #09291d;
+    font-size: 12px;
+}
+
+.showcase-decoration {
+    position: absolute;
+    right: -30px;
+    bottom: -50px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: clamp(100px, 20vw, 250px);
+    color: rgba(255,255,255,.045);
+    pointer-events: none;
+}
+
+/* Video modal */
+
+.video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.video-modal.active {
+    display: flex;
+    animation: fadeIn .3s ease;
+}
+
+.video-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(12px);
+}
+
+.video-container {
+    width: min(900px, 100%);
+    position: relative;
+    z-index: 2;
+    animation: modalIn .45s var(--motion-ease);
+}
+
+.video-container video {
+    width: 100%;
+    max-height: 75vh;
+    background: black;
+    border-radius: 18px;
+}
+
+.video-container p {
+    color: white;
+    text-align: center;
+}
+
+.video-close {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+}
+
+/* Popup notifications */
+
+.nurvex-toast {
+    position: fixed;
+    z-index: 5000;
+    bottom: 95px;
+    left: 50%;
+    transform: translate(-50%, 30px);
+    opacity: 0;
+    pointer-events: none;
+    background: #123b2b;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    max-width: calc(100% - 40px);
+    transition: .4s var(--motion-ease);
+}
+
+.nurvex-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Modal entrance */
+
+.partner-modal.active .partner-modal-content {
+    animation: modalIn .45s var(--motion-ease);
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Menu animation and visibility fix */
+
+@media(max-width:760px) {
+    #navigation {
+        display: flex;
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-12px);
+        transition:
+            opacity .3s ease,
+            transform .3s ease,
+            visibility .3s ease;
+    }
+
+    #navigation.active {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    #menuToggle {
+        display: grid !important;
+        cursor: pointer;
+        position: relative;
+        z-index: 1200;
+    }
+
+    .mobile-bottom-nav {
+        display: grid;
+    }
+}
+
+/* Dark theme contrast corrections */
+
+body.dark-theme {
+    background: #0b1510;
+    color: #edf4ee;
+}
+
+body.dark-theme .site-header,
+body.dark-theme .navigation,
+body.dark-theme .package-card,
+body.dark-theme .market-card,
+body.dark-theme .step-card,
+body.dark-theme .benefit-card,
+body.dark-theme .payment-card,
+body.dark-theme .faq-list details,
+body.dark-theme .partner-modal-content {
+    background: #14251b;
+    color: #edf4ee;
+}
+
+body.dark-theme .navigation a,
+body.dark-theme .package-card h3,
+body.dark-theme .market-card h3,
+body.dark-theme .step-card h3,
+body.dark-theme .benefit-card h3,
+body.dark-theme .faq-list summary,
+body.dark-theme .payment-card h3 {
+    color: #f3f8f3;
+}
+
+body.dark-theme p,
+body.dark-theme .package-card p,
+body.dark-theme .market-card p,
+body.dark-theme .step-card p,
+body.dark-theme .benefit-card p,
+body.dark-theme .payment-card p,
+body.dark-theme .faq-list details p {
+    color: #c0cec3;
+}
+
+body.dark-theme .hero-copy h1,
+body.dark-theme .about-copy h2,
+body.dark-theme .delivery-copy h2,
+body.dark-theme .section-heading h2 {
+    color: #f3f8f3;
+}
+
+body.dark-theme .packages-section,
+body.dark-theme .payment-section,
+body.dark-theme .section[style*="background"] {
+    background: #101d15 !important;
+}
+
+body.dark-theme .custom-form {
+    background: #14251b;
+    color: #f3f8f3;
+}
+
+body.dark-theme .form-group label {
+    color: #edf4ee;
+}
+
+body.dark-theme input,
+body.dark-theme select,
+body.dark-theme textarea {
+    background: #0c1911;
+    color: #fff;
+    border-color: #36513e;
+}
+
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+    color: #a5b6a8;
+}
+
+body.dark-theme .btn-outline {
+    border-color: #8cb99a;
+    color: #c8e4cf;
+}
+
+body.dark-theme .account-number {
+    background: #203b2b;
+    color: #fff;
+}
+
+/* Accessibility */
+
+:focus-visible {
+    outline: 3px solid #e9a044;
+    outline-offset: 4px;
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+        }
     </style>
 </head>
 
@@ -1423,7 +1915,47 @@
             </div>
         </div>
 
+    </div><section class="nurvex-showcase" id="showcase">
+    <div class="showcase-overlay"></div>
+
+    <div class="showcase-content">
+        <span class="showcase-label">THE NURVEX EXPERIENCE</span>
+
+        <h2>Food shopping.<br>
+            <span>Reimagined.</span>
+        </h2>
+
+        <p>
+            Discover a smarter, more flexible way to organise
+            your everyday food shopping.
+        </p>
+
+        <button class="showcase-play" id="openVideo">
+            <span class="play-icon">▶</span>
+            Watch Our Story
+        </button>
     </div>
+
+    <div class="showcase-decoration">
+        NURVEX
+    </div>
+</section>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal" id="videoModal">
+    <div class="video-backdrop" id="videoBackdrop"></div>
+
+    <div class="video-container">
+        <button class="video-close" id="closeVideo">×</button>
+
+        <video id="nurvexVideo" controls playsinline preload="none">
+            <source src="assets/nurvex-showcase.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+
+        <p>Discover the NURVEX experience.</p>
+    </div>
+</div>
 </section>
 
 <!-- TRUST STRIP -->
